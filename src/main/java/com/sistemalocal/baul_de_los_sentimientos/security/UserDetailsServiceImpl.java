@@ -1,4 +1,4 @@
-package com.sistemalocal.baul_de_los_sentimientos.usuarios.service;
+package com.sistemalocal.baul_de_los_sentimientos.security;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -6,23 +6,23 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.repository.UsuarioRepository;
 
-import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.userdetails.User;
 
 @Service
-public class UsuarioCustomDetailService implements UserDetailsService {
+public class UserDetailsServiceImpl implements UserDetailsService {
 
-    private final UsuarioServiceInterface usuarioServiceInt;
+    private UsuarioRepository usuarioRepository;
 
-    public UsuarioCustomDetailService(@Lazy UsuarioServiceInterface usuarioServiceInt) {
-
-        this.usuarioServiceInt = usuarioServiceInt;
+    public UserDetailsServiceImpl(UsuarioRepository usuarioRepository){
+        this.usuarioRepository = usuarioRepository;
     }
 
     @Override
     public UserDetails loadUserByUsername(String nombreUsuario) throws UsernameNotFoundException {
-        Usuario usuario = usuarioServiceInt.buscarPorNombreUsuario(nombreUsuario)
+
+        Usuario usuario = this.usuarioRepository.findByNombreUsuario(nombreUsuario)
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + nombreUsuario));
 
         return User.builder()

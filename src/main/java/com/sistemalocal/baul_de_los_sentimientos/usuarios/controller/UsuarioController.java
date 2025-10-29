@@ -2,8 +2,16 @@ package com.sistemalocal.baul_de_los_sentimientos.usuarios.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.authentication.LockedException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.sistemalocal.baul_de_los_sentimientos.security.JwtUtilService;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.ActualizarUsuarioDto;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.LoginDto;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.RegistrarUsuarioDto;
@@ -13,6 +21,7 @@ import com.sistemalocal.baul_de_los_sentimientos.usuarios.service.UsuarioService
 
 import java.util.List;
 
+
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @RestController
@@ -21,30 +30,69 @@ public class UsuarioController implements UsuarioAPI {
 
     private static final String USUARIO_NO_ENCONTRADO = "Usuario logueado no encontrado.";
 
+    private AuthenticationManager authenticationManager;
+    private UserDetailsService userDetailsService;
+    private JwtUtilService jwtUtilService;
     private final UsuarioServiceInterface usuarioServiceInt;
     private final UsuarioRolServiceInterface usuarioRolService;
 
-    public UsuarioController(UsuarioServiceInterface usuarioServiceInt, UsuarioRolServiceInterface usuarioRolService) {
+
+    public UsuarioController(AuthenticationManager authenticationManager, UserDetailsService userDetailsService,
+                            JwtUtilService jwtUtilService, UsuarioServiceInterface usuarioServiceInt,
+                            UsuarioRolServiceInterface usuarioRolService) {
+
+        this.authenticationManager = authenticationManager;
+
+        this.userDetailsService = userDetailsService;
+
+        this.jwtUtilService = jwtUtilService;
+
         this.usuarioServiceInt = usuarioServiceInt;
+
         this.usuarioRolService = usuarioRolService;
+
     }
 
     @Override
-    public ResponseEntity<Usuario> iniciarSesion(LoginDto loginDto) {
+    public ResponseEntity<String> iniciarSesion(LoginDto loginDto) {
 
         try {
-            Usuario usuario = usuarioServiceInt.iniciarSesion(loginDto.getNombreUsuario(),
-                    loginDto.getContrasena());
-            return ResponseEntity.ok(usuario);
-        }
 
-        catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().build();
-        }
+            if (loginDto.getNombreUsuario() == null || loginDto.getNombreUsuario().trim().isEmpty() ||
+                    loginDto.getContrasena() == null || loginDto.getContrasena().trim().isEmpty()) {
 
-        catch (IllegalStateException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
-        }
+                return ResponseEntity.badRequest().build();
+            }
+
+            // 1. Autenticar credenciales
+            this.authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginDto.getNombreUsuario(),
+                    loginDto.getContrasena()));
+
+            // 2. Cargar detalles del usuario
+            UserDetails userDetails = userDetailsService.loadUserByUsername(loginDto.getNombreUsuario());
+
+            // 3. Generar token JWT
+            String jwt = jwtUtilService.generarToken(userDetails);
+
+            // 4. Retornar token
+            return new ResponseEntity<>(jwt, HttpStatus.OK);
+
+        } 
+            catch (BadCredentialsException e) {
+
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+
+            }
+            catch (DisabledException | LockedException e) {
+
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+
+            } 
+            catch (Exception e) {
+
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            }
+
     }
 
     @Override
@@ -64,6 +112,7 @@ public class UsuarioController implements UsuarioAPI {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
 
         } catch (IllegalArgumentException | IllegalStateException e) {
+
             return ResponseEntity.badRequest().build();
         }
     }
@@ -75,8 +124,8 @@ public class UsuarioController implements UsuarioAPI {
             Usuario usuarioLogueado = usuarioServiceInt.buscarUsuarioPorId(idUsuarioLogueado)
                     .orElseThrow(() -> new SecurityException(USUARIO_NO_ENCONTRADO));
 
-            
             if (!usuarioRolService.tieneRol(usuarioLogueado, "ADMIN")) {
+
                 throw new SecurityException("No tienes permiso para buscar usuarios.");
             }
 
@@ -95,7 +144,7 @@ public class UsuarioController implements UsuarioAPI {
     }
 
     @Override
-    public ResponseEntity<Usuario> actualizarUsuario(int id, ActualizarUsuarioDto actualizarDto, int idUsuarioLogueado) {
+    public ResponseEntity<Usuario> actualizarUsuario(int id, ActualizarUsuarioDto actualizarDto,int idUsuarioLogueado) {
 
         try {
             Usuario usuarioLogueado = usuarioServiceInt.buscarUsuarioPorId(idUsuarioLogueado)

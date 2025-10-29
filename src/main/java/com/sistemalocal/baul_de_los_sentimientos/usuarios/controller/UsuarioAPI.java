@@ -18,41 +18,36 @@ import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 public interface UsuarioAPI {
 
     @Operation(
-
-        tags = { "Usuarios" },
+        tags = { "autenticacion" },
         summary = "Iniciar sesion",
-        description = "Permite a un usuario iniciar sesion proporcionando su nombre de usuario y contraseña.",
+        description = "Permite a un usuario iniciar sesión proporcionando su nombre de usuario y contraseña.",
         responses = {
-
-                @ApiResponse(
-                    responseCode = "200",
-                    description = "Inicio de sesion exitoso.",
-                    content = {
-                        @Content(mediaType = MediaType.APPLICATION_JSON_VALUE,
-                                 schema = @Schema(implementation = Usuario.class)
-                        )
-                    }
-                ),
-
-                @ApiResponse(
-                    responseCode = "400",
-                    description = "Datos de entrada incorrectos o incompletos"
-                ),
-                
-                @ApiResponse(
-                    responseCode = "401",
-                    description = " Usuario o contraseña no coinciden."
-                ),
-
-                @ApiResponse(
-                    responseCode = "403",
-                    description = "Usuario inactivo o sin permisos."
-                )
-            }
-        )
-
-    @PostMapping(value = "/iniciar-sesion", produces = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<Usuario> iniciarSesion(@RequestBody LoginDto loginDto);
+            @ApiResponse(
+                responseCode = "200",
+                description = "Inicio de sesión exitoso. Retorna un token.",
+                content = @Content(mediaType = "text/plain",
+                                schema = @Schema(type = "string"))
+            ),
+            @ApiResponse(
+                responseCode = "400",
+                description = "Datos de entrada incorrectos o incompletos."
+            ),
+            @ApiResponse(
+                responseCode = "401", 
+                description = "Credenciales inválidas (usuario o contraseña incorrectos.)"
+            ),
+            @ApiResponse(
+                responseCode = "403",
+                description = "Usuario inactivo o bloqueado."
+            ),
+            @ApiResponse(
+                responseCode = "500",
+                description = "Error interno del servidor."
+            )
+        }
+    )
+        @PostMapping(value = "/iniciar-sesion", produces = MediaType.APPLICATION_JSON_VALUE)
+        ResponseEntity<String> iniciarSesion(@RequestBody LoginDto loginDto);
 
     @Operation(
         tags = {"Usuarios"},

@@ -4,8 +4,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.IniciarSesionRequest;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.ActualizarUsuarioDto;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.LoginDto;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.RegistrarUsuarioDto;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.service.UsuarioRolServiceInterface;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.service.UsuarioServiceInterface;
 
 import java.util.List;
@@ -16,18 +19,22 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/usuarios")
 public class UsuarioController implements UsuarioAPI {
 
-    private final UsuarioServiceInterface service;
+    private static final String USUARIO_NO_ENCONTRADO = "Usuario logueado no encontrado.";
 
-    public UsuarioController(UsuarioServiceInterface service) {
-        this.service = service;
+    private final UsuarioServiceInterface usuarioServiceInt;
+    private final UsuarioRolServiceInterface usuarioRolService;
+
+    public UsuarioController(UsuarioServiceInterface usuarioServiceInt, UsuarioRolServiceInterface usuarioRolService) {
+        this.usuarioServiceInt = usuarioServiceInt;
+        this.usuarioRolService = usuarioRolService;
     }
 
     @Override
-    public ResponseEntity<Usuario> iniciarSesion(IniciarSesionRequest iniciarSesionRequest) {
+    public ResponseEntity<Usuario> iniciarSesion(LoginDto loginDto) {
 
         try {
-            Usuario usuario = service.iniciarSesion(iniciarSesionRequest.getUserLog(),
-                    iniciarSesionRequest.getContrasena());
+            Usuario usuario = usuarioServiceInt.iniciarSesion(loginDto.getNombreUsuario(),
+                    loginDto.getContrasena());
             return ResponseEntity.ok(usuario);
         }
 
@@ -41,14 +48,14 @@ public class UsuarioController implements UsuarioAPI {
     }
 
     @Override
-    public ResponseEntity<Usuario> registrarUsuario(Usuario usuario, String rol, int idUsuarioLogueado) {
+    public ResponseEntity<Usuario> registrarUsuario(RegistrarUsuarioDto registrarDto, int idUsuarioLogueado) {
 
         try {
 
-            Usuario usuarioLogueado = service.buscarUsuarioPorId(idUsuarioLogueado)
-                    .orElseThrow(() -> new SecurityException("Usuario logueado no encontrado."));
+            Usuario usuarioLogueado = usuarioServiceInt.buscarUsuarioPorId(idUsuarioLogueado)
+                    .orElseThrow(() -> new SecurityException(USUARIO_NO_ENCONTRADO));
 
-            Usuario usuarioCreado = service.registrarUsuario(usuario, rol, usuarioLogueado);
+            Usuario usuarioCreado = usuarioServiceInt.registrarUsuario(registrarDto, usuarioLogueado);
 
             return ResponseEntity.status(HttpStatus.CREATED).body(usuarioCreado);
 
@@ -65,10 +72,15 @@ public class UsuarioController implements UsuarioAPI {
     public ResponseEntity<Usuario> buscarUsuarioPorId(int id, int idUsuarioLogueado) {
 
         try {
-            Usuario usuarioLogueado = service.buscarUsuarioPorId(idUsuarioLogueado)
-                    .orElseThrow(() -> new SecurityException("Usuario logueado no encontrado."));
+            Usuario usuarioLogueado = usuarioServiceInt.buscarUsuarioPorId(idUsuarioLogueado)
+                    .orElseThrow(() -> new SecurityException(USUARIO_NO_ENCONTRADO));
 
-            Usuario usuario = service.buscarUsuarioPorId(id)
+            
+            if (!usuarioRolService.tieneRol(usuarioLogueado, "ADMIN")) {
+                throw new SecurityException("No tienes permiso para buscar usuarios.");
+            }
+
+            Usuario usuario = usuarioServiceInt.buscarUsuarioPorId(id)
                     .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado."));
 
             return ResponseEntity.ok(usuario);
@@ -83,13 +95,13 @@ public class UsuarioController implements UsuarioAPI {
     }
 
     @Override
-    public ResponseEntity<Usuario> actualizarUsuario(int id, Usuario usuario, int idUsuarioLogueado) {
+    public ResponseEntity<Usuario> actualizarUsuario(int id, ActualizarUsuarioDto actualizarDto, int idUsuarioLogueado) {
 
         try {
-            Usuario usuarioLogueado = service.buscarUsuarioPorId(idUsuarioLogueado)
-                    .orElseThrow(() -> new SecurityException("Usuario logueado no encontrado."));
+            Usuario usuarioLogueado = usuarioServiceInt.buscarUsuarioPorId(idUsuarioLogueado)
+                    .orElseThrow(() -> new SecurityException(USUARIO_NO_ENCONTRADO));
 
-            Usuario usuarioActualizado = service.actualizarUsuario(id, usuario, usuarioLogueado);
+            Usuario usuarioActualizado = usuarioServiceInt.actualizarUsuario(id, actualizarDto, usuarioLogueado);
 
             return ResponseEntity.ok(usuarioActualizado);
 
@@ -107,10 +119,10 @@ public class UsuarioController implements UsuarioAPI {
     public ResponseEntity<Usuario> cambiarEstadoUsuario(int id, boolean activo, int idUsuarioLogueado) {
 
         try {
-            Usuario usuarioLogueado = service.buscarUsuarioPorId(idUsuarioLogueado)
-                    .orElseThrow(() -> new SecurityException("Usuario logueado no encontrado."));
+            Usuario usuarioLogueado = usuarioServiceInt.buscarUsuarioPorId(idUsuarioLogueado)
+                    .orElseThrow(() -> new SecurityException(USUARIO_NO_ENCONTRADO));
 
-            Usuario usuarioActualizado = service.cambiarEstadoUsuario(id, activo, usuarioLogueado);
+            Usuario usuarioActualizado = usuarioServiceInt.cambiarEstadoUsuario(id, activo, usuarioLogueado);
 
             return ResponseEntity.ok(usuarioActualizado);
         } catch (SecurityException e) {
@@ -126,13 +138,13 @@ public class UsuarioController implements UsuarioAPI {
     public ResponseEntity<List<Usuario>> getAllUsuarios(int idUsuarioLogueado) {
 
         try {
-            Usuario usuarioLogueado = service.buscarUsuarioPorId(idUsuarioLogueado)
-                    .orElseThrow(() -> new SecurityException("Usuario logueado no encontrado."));
+            Usuario usuarioLogueado = usuarioServiceInt.buscarUsuarioPorId(idUsuarioLogueado)
+                    .orElseThrow(() -> new SecurityException(USUARIO_NO_ENCONTRADO));
 
-            List<Usuario> usuarios = service.listarUsuarios(usuarioLogueado);
+            List<Usuario> usuarios = usuarioServiceInt.listarUsuarios(usuarioLogueado);
 
             return ResponseEntity.ok(usuarios);
-            
+
         } catch (SecurityException e) {
 
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();

@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.IniciarSesionRequest;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.ActualizarUsuarioDto;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.LoginDto;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.RegistrarUsuarioDto;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 
 public interface UsuarioAPI {
@@ -50,7 +52,7 @@ public interface UsuarioAPI {
         )
 
     @PostMapping(value = "/iniciar-sesion", produces = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<Usuario> iniciarSesion(@RequestBody IniciarSesionRequest iniciarSesionRequest);
+    ResponseEntity<Usuario> iniciarSesion(@RequestBody LoginDto loginDto);
 
     @Operation(
         tags = {"Usuarios"},
@@ -81,7 +83,7 @@ public interface UsuarioAPI {
     )
 
     @PostMapping(value = "/registrar", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<Usuario> registrarUsuario(@RequestBody Usuario usuario,@RequestParam String rol, @RequestHeader("usuario-id") int idUsuarioLogueado);
+    ResponseEntity<Usuario> registrarUsuario(@RequestBody RegistrarUsuarioDto registrarDto, @RequestHeader("usuario-id") int idUsuarioLogueado);
 
     @Operation(
         tags = {"Usuarios"},
@@ -116,7 +118,7 @@ public interface UsuarioAPI {
         }
     )
 
-    @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/buscar/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<Usuario> buscarUsuarioPorId(@PathVariable int id, @RequestHeader("usuario-id") int idUsuarioLogueado);
 
     @Operation(
@@ -149,7 +151,7 @@ public interface UsuarioAPI {
     )
 
     @PostMapping(value = "/actualizar/{id}", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<Usuario> actualizarUsuario(@PathVariable int id, @RequestBody Usuario usuario, @RequestHeader("usuario-id") int idUsuarioLogueado);
+    ResponseEntity<Usuario> actualizarUsuario(@PathVariable int id, @RequestBody ActualizarUsuarioDto actualizarDto, @RequestHeader("usuario-id") int idUsuarioLogueado);
 
     @Operation(
         tags = {"Usuarios"},

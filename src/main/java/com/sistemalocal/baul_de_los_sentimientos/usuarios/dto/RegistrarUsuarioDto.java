@@ -7,9 +7,11 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class IniciarSesionRequest {
+public class RegistrarUsuarioDto {
 
-    private String userLog;
+    private String nombre;
+    private String nombreUsuario;
     private String contrasena;
+    private String rol;
 
 }

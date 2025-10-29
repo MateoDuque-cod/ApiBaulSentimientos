@@ -1,4 +1,5 @@
 package com.sistemalocal.baul_de_los_sentimientos.usuarios.entities;
+
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -6,6 +7,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -22,7 +24,7 @@ public class Usuario {
     @Column(name = "usuario_id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    
+
     @Column(name = "nombre", length = 80, nullable = false)
     private String nombre;
 
@@ -40,6 +42,7 @@ public class Usuario {
     private boolean activo;
 
     @OneToMany(mappedBy = "usuario", fetch = FetchType.LAZY)
+    @JsonIgnore
     private List<UsuarioRol> usuarioRol = new ArrayList<>();
 
     @PrePersist
@@ -47,5 +50,10 @@ public class Usuario {
         this.fechaCreacion = LocalDateTime.now();
     }
 
+    public List<String> getRoles() {
+        return usuarioRol.stream()
+                .map(userRol -> userRol.getRol().getTipoRol())
+                .collect(Collectors.toList());
+    }
 
 }

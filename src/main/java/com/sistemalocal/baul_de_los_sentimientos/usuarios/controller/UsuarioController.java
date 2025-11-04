@@ -19,6 +19,8 @@ import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.service.UsuarioRolServiceInterface;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.service.UsuarioServiceInterface;
 
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
+
 import java.util.List;
 
 
@@ -54,7 +56,7 @@ public class UsuarioController implements UsuarioAPI {
     }
 
     @Override
-    public ResponseEntity<String> iniciarSesion(LoginDto loginDto) {
+    public ResponseEntity<String> iniciarSesion(@RequestBody LoginDto loginDto) {
 
         try {
 
@@ -75,7 +77,8 @@ public class UsuarioController implements UsuarioAPI {
             String jwt = jwtUtilService.generarToken(userDetails);
 
             // 4. Retornar token
-            return new ResponseEntity<>(jwt, HttpStatus.OK);
+           return new ResponseEntity<>(jwt, HttpStatus.OK);
+
 
         } 
             catch (BadCredentialsException e) {
@@ -89,6 +92,7 @@ public class UsuarioController implements UsuarioAPI {
 
             } 
             catch (Exception e) {
+                e.printStackTrace();
 
                 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
             }
@@ -144,7 +148,7 @@ public class UsuarioController implements UsuarioAPI {
     }
 
     @Override
-    public ResponseEntity<Usuario> actualizarUsuario(int id, ActualizarUsuarioDto actualizarDto,int idUsuarioLogueado) {
+    public ResponseEntity<Usuario> actualizarUsuario(int id, ActualizarUsuarioDto actualizarDto, int idUsuarioLogueado) {
 
         try {
             Usuario usuarioLogueado = usuarioServiceInt.buscarUsuarioPorId(idUsuarioLogueado)
@@ -159,8 +163,12 @@ public class UsuarioController implements UsuarioAPI {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
 
         } catch (IllegalArgumentException e) {
-
+            
             return ResponseEntity.badRequest().build();
+            
+        } catch (RuntimeException e) {
+            
+            return ResponseEntity.notFound().build();
         }
     }
 
@@ -182,6 +190,7 @@ public class UsuarioController implements UsuarioAPI {
             return ResponseEntity.notFound().build();
         }
     }
+    
 
     @Override
     public ResponseEntity<List<Usuario>> getAllUsuarios(int idUsuarioLogueado) {

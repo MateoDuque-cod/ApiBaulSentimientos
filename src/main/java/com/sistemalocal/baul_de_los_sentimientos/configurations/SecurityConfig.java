@@ -32,6 +32,12 @@ public class SecurityConfig {
         http.cors(withDefaults())
             .csrf(crf -> crf.disable())
             .authorizeHttpRequests(authorize -> authorize
+            // ensayar swagger
+                         .requestMatchers(
+                            "/swagger-ui/**",
+                                        "/v3/api-docs/**", 
+                                        "/swagger-resources/**",
+                                        "/webjars/**").permitAll()
                         .requestMatchers("/usuarios/**").permitAll()
                         .anyRequest().authenticated()
             )
@@ -39,7 +45,7 @@ public class SecurityConfig {
             .sessionManagement(session -> session
             .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
 
-            );
+            );  
 
      return http.build();
 

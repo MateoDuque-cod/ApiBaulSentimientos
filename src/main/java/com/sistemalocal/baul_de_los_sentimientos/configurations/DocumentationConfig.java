@@ -13,12 +13,13 @@ public class DocumentationConfig {
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Baúl de los Sentimientos API")
+                        .title("API DE LA TIENDA 'BAUL DE LOS SENTIMIENTOS'")
                         .version("1.0.0")
-                        .description("API para la gestión de usuarios y sentimientos")
+                        .description("Api en proceso de desarrollo. Proximante mas funcionalidades")
                         .contact(new Contact()
-                                .name("Mateo Duque")
+                                .name("Mateo Duque Grisales")
                                 .email("duquelaboral123@gmail.com")
+                                
                         )
                 );
     }

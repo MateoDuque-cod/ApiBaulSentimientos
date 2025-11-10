@@ -1,4 +1,4 @@
-package com.sistemalocal.baul_de_los_sentimientos.inventario.entitties;
+package com.sistemalocal.baul_de_los_sentimientos.inventario.entities;
 
 import java.time.LocalDateTime;
 
@@ -8,6 +8,7 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
 
 @Getter
 @Setter
@@ -20,10 +21,10 @@ public class Perecedero extends Categoria{
     private LocalDateTime fechaVencimiento;
 
 
-    public Perecedero(TipoCategoria tipoCategoria){
+    public Perecedero(TipoCategoria tipoCategoria, LocalDateTime fechaVencimiento){
 
-    super();
-    this.setTipoCategoria(tipoCategoria);
+    super(tipoCategoria);
+    this.fechaVencimiento = fechaVencimiento;
     }
 
 }

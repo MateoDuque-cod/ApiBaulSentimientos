@@ -1,6 +1,8 @@
-package com.sistemalocal.baul_de_los_sentimientos.inventario.entitties;
+package com.sistemalocal.baul_de_los_sentimientos.inventario.entities;
 
 import java.math.BigDecimal;
+
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -26,6 +28,10 @@ public class Producto {
     @Column(name = "tipo_producto")
     private TipoProducto tipoProducto;
 
+    //@OneToOne(mappedBy = "producto", cascade = CascadeType.ALL)
+    //@JsonManagedReference
+   // private Inventario inventario;
+
     @Column(name = "nombre", length = 100, nullable = false)
     private String nombre;
 
@@ -36,6 +42,6 @@ public class Producto {
     private BigDecimal precioVenta;
 
     @Column(name = "disponible")
-    private Boolean disponible;
+    private Boolean disponible = true;
 
 }

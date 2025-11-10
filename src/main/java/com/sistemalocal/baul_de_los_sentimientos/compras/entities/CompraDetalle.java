@@ -2,7 +2,7 @@ package com.sistemalocal.baul_de_los_sentimientos.compras.entities;
 
 import java.math.BigDecimal;
 
-import com.sistemalocal.baul_de_los_sentimientos.inventario.entitties.Producto;
+import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.Producto;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

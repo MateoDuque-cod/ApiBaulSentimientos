@@ -1,19 +1,17 @@
-package com.sistemalocal.baul_de_los_sentimientos.inventario.entitties;
-
+package com.sistemalocal.baul_de_los_sentimientos.inventario.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-@Data
-@AllArgsConstructor
+@Getter
+@Setter
 @NoArgsConstructor
 @Entity
 @Table(name = "categoria")
 @Inheritance(strategy = InheritanceType.JOINED)
 public abstract class Categoria {
-
 
     @Id
     @Column(name = "categoria_id")
@@ -23,5 +21,10 @@ public abstract class Categoria {
     @Column(name = "tipo")
     @Enumerated(EnumType.STRING)
     private TipoCategoria tipoCategoria;
+
+    
+    public Categoria(TipoCategoria tipoCategoria) {
+        this.tipoCategoria = tipoCategoria;
+    }
 
 }

@@ -7,9 +7,9 @@ import lombok.Data;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.*;
 
@@ -18,6 +18,7 @@ import jakarta.persistence.*;
 @AllArgsConstructor
 @Entity
 @Table(name = "usuario")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Usuario {
 
     @Id
@@ -41,9 +42,9 @@ public class Usuario {
     @Column(name = "activo")
     private boolean activo;
 
-    @OneToMany(mappedBy = "usuario", fetch = FetchType.LAZY)
-    @JsonIgnore
-    private List<UsuarioRol> usuarioRol = new ArrayList<>();
+    @OneToMany(mappedBy = "usuario", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JsonIgnoreProperties("usuario")
+    private List<UsuarioRol> usuarioRoles = new ArrayList<>();
 
     @PrePersist
     protected void generarFecha() {
@@ -51,9 +52,24 @@ public class Usuario {
     }
 
     public List<String> getRoles() {
-        return usuarioRol.stream()
-                .map(userRol -> userRol.getRol().getTipoRol())
-                .collect(Collectors.toList());
+        return usuarioRoles.stream()
+                .map(usuaRol -> usuaRol.getRol().getTipoRol().name())
+                .toList();
+    }
+
+    public void agregarRol(Rol rol) {
+        
+        if (this.usuarioRoles == null) {
+            this.usuarioRoles = new ArrayList<>();
+        }
+
+        boolean rolExiste = this.usuarioRoles.stream()
+                .anyMatch(usuarioRol -> usuarioRol.getRol().getId().equals(rol.getId()));
+
+        if (!rolExiste) {
+            UsuarioRol usuarioRol = new UsuarioRol(this, rol);
+            this.usuarioRoles.add(usuarioRol);
+        }
     }
 
 }

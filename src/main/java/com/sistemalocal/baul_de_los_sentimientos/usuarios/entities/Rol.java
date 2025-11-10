@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import jakarta.persistence.*;
 
@@ -15,6 +16,7 @@ import jakarta.persistence.*;
 @AllArgsConstructor
 @Entity
 @Table(name = "rol")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Rol {
 
     @Id
@@ -22,11 +24,16 @@ public class Rol {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "tipo_rol", nullable = false, unique = true)
-    private String tipoRol;
+    private TipoRol tipoRol;
 
     @OneToMany(mappedBy = "rol", fetch = FetchType.LAZY)
     @JsonIgnore
     private List<UsuarioRol> usuarioRol = new ArrayList<>();
+
+    public Rol(TipoRol tipoRol) {
+        this.tipoRol = tipoRol;
+    }
 
 }

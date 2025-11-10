@@ -1,10 +1,13 @@
-package com.sistemalocal.baul_de_los_sentimientos.security;
+package com.sistemalocal.baul_de_los_sentimientos.security.jwt;
 
 import java.security.Key;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
 
+
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -20,7 +23,7 @@ public class JwtUtilService {
      @Value("${clave.jwt}")
      private  String claveJwt;
      
-     private static final long JWT_TIME_VALIDITY = 1000 * 60 * 60 * 2; // 2 horas
+     private static final long JWT_TIME_VALIDITY = 1000L * 60 * 60 * 2; // 2 horas
    
 
     private Key getKey() {
@@ -29,8 +32,13 @@ public class JwtUtilService {
 
     public String generarToken(UserDetails userDetails) {
 
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("roles", userDetails.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .toList());
+
         return Jwts.builder()
-                .setClaims(new HashMap<>())
+                .setClaims(claims)
                 .setSubject(userDetails.getUsername())
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + JWT_TIME_VALIDITY))
@@ -50,6 +58,8 @@ public class JwtUtilService {
 
     private <T> T extractToken(String token, Function<Claims, T> resolver) {
 
+        try{
+
         Claims claims = Jwts.parserBuilder()
                 .setSigningKey(getKey())
                 .build()
@@ -57,6 +67,10 @@ public class JwtUtilService {
                 .getBody();
 
         return resolver.apply(claims);
+        }
+        catch (Exception e) {
+         throw new IllegalArgumentException("Token JWT invalido: " + e.getMessage());
+        }
 
     }
 

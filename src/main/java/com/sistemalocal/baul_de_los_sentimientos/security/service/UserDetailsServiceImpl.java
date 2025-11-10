@@ -1,4 +1,4 @@
-package com.sistemalocal.baul_de_los_sentimientos.security;
+package com.sistemalocal.baul_de_los_sentimientos.security.service;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.repository.UsuarioRepository;
 
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.core.userdetails.User;
 
 @Service
@@ -15,21 +17,26 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
     private UsuarioRepository usuarioRepository;
 
-    public UserDetailsServiceImpl(UsuarioRepository usuarioRepository){
+    public UserDetailsServiceImpl(UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
     }
 
     @Override
+    @Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String nombreUsuario) throws UsernameNotFoundException {
 
-        Usuario usuario = this.usuarioRepository.findByNombreUsuario(nombreUsuario)
+        Usuario usuario = this.usuarioRepository.findByNombreUsuarioWithRoles(nombreUsuario)
+
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + nombreUsuario));
+
+        if (!usuario.isActivo()) {
+            throw new DisabledException("Usuario desactivado: " + nombreUsuario);
+        }
 
         return User.builder()
                 .username(usuario.getNombreUsuario())
                 .password(usuario.getContrasena())
                 .roles(usuario.getRoles().toArray(new String[0]))
-                .disabled(!usuario.isActivo())
                 .build();
     }
 

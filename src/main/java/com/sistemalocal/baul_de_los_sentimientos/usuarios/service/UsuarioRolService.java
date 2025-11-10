@@ -1,6 +1,6 @@
 package com.sistemalocal.baul_de_los_sentimientos.usuarios.service;
 
-import com.sistemalocal.baul_de_los_sentimientos.security.auth.dto.AsignarRolDto;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.AsignarRolDto;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Rol;
 
 import java.util.List;

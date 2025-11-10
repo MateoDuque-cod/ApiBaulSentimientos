@@ -1,4 +1,4 @@
-package com.sistemalocal.baul_de_los_sentimientos.security.auth.dto;
+package com.sistemalocal.baul_de_los_sentimientos.usuarios.dto;
 
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.TipoRol;
 

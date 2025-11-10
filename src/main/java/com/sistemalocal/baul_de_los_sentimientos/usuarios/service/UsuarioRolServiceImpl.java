@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
 
-import com.sistemalocal.baul_de_los_sentimientos.security.auth.dto.AsignarRolDto;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.AsignarRolDto;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Rol;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.UsuarioRol;

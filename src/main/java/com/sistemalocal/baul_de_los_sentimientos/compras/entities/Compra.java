@@ -1,12 +1,14 @@
 package com.sistemalocal.baul_de_los_sentimientos.compras.entities;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
+//import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -26,17 +28,30 @@ public class Compra {
     private Integer id;
 
     @Column (name = "fecha_compra")
-    private LocalDateTime fechaCompra;
+    @JsonFormat(pattern = "dd-MM-yyy")
+    private LocalDate fechaCompra;
 
     @Column (name = "total_compra", nullable = false, precision = 10, scale = 2)
     private BigDecimal totalCompra;
+
+    @Column (name = "metodo_pago")
+    private String metodoPago;
+
+    @Column(name = "fecha_creacion")
+    @JsonFormat(pattern = "dd-MM-yyy HH:mm")
+    private LocalDateTime fechaCreacion;
 
 
     @OneToMany(mappedBy = "compra", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JsonIgnoreProperties("compra")
     private List<CompraDetalle> detalles = new ArrayList<>();
 
-   /*@ManyToOne(fetch = FetchType.LAZY)
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "proveedor_id", nullable = false)
+    private Proveedor proveedor;
+
+    /*@ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;*/
 

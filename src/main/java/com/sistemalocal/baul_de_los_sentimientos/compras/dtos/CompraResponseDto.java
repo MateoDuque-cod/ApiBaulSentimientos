@@ -2,20 +2,26 @@ package com.sistemalocal.baul_de_los_sentimientos.compras.dtos;
 
 import lombok.Data;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Data
 public class CompraResponseDto {
 
-    private Integer id;
+    @JsonProperty("compra_id")
+    private Integer compraId;
 
-    private LocalDateTime fechaCompra;
+    @JsonProperty("proveedor_nombre")
+    private String proveedorNombre;
 
+
+    @JsonProperty("total_compra")
     private BigDecimal totalCompra;
 
-    private String usuarioNombre;
+    @JsonProperty("metodo_pago")
+    private String metodoPago;
 
     private List<DetalleCompraResponseDto> detalles;
-    
+
 }

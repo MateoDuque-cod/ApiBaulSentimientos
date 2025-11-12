@@ -3,18 +3,21 @@ package com.sistemalocal.baul_de_los_sentimientos.compras.dtos;
 import lombok.Data;
 import java.math.BigDecimal;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 @Data
 public class DetalleCompraResponseDto {
 
-    private Integer productoId;
+        @JsonProperty("producto_nombre")
+        private String productoNombre;
 
-    private String productoNombre;
+        @JsonProperty("cantidad")
+        private int cantidad;
 
-    private int cantidad;
+        @JsonProperty("precio_unitario")
+        private BigDecimal precioUnitario;
 
-    private BigDecimal precioUnitario;
+        @JsonProperty("subtotal")
+        private BigDecimal subtotal;
     
-    public BigDecimal getSubtotal() {
-        return precioUnitario.multiply(BigDecimal.valueOf(cantidad));
-    }
 }

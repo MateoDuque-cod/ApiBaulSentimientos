@@ -34,5 +34,7 @@ public class DocumentationConfig {
                                         .scheme("bearer")
                                         .bearerFormat("JWT")));
     }
+
 }
+
 

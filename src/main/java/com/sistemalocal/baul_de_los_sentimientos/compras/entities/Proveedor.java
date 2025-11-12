@@ -1,0 +1,48 @@
+package com.sistemalocal.baul_de_los_sentimientos.compras.entities;
+
+import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity
+@Table(name = "proveedor")
+public class Proveedor {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "proveedor_id")
+    private Integer id;
+
+    @Column(name = "nombre", length = 80)
+    private String nombre;
+
+    @Column(name = "direccion", length = 255)
+    private String direccion;
+
+    @Column(name = "activo")
+    private boolean activo;
+
+    @Column(name = "fecha_creacion")
+    @JsonFormat(pattern = "dd-MM-yyy HH:mm")
+    private LocalDateTime fechaCreacion;
+
+    @Column(name = "email", length = 100)
+    private String email;
+
+
+
+}

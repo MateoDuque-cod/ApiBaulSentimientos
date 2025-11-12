@@ -27,6 +27,9 @@ public class CompraDetalle {
     @Column(name = "precio_unitario", nullable = false, precision = 10, scale = 2)
     private BigDecimal precioUnitario;
 
+    @Column(name = "subtotal", nullable = false, precision = 10, scale = 2)
+    private BigDecimal subtotal;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "compra_id", nullable = false)
     private Compra compra;
@@ -35,8 +38,13 @@ public class CompraDetalle {
     @JoinColumn(name = "producto_id", nullable = false)
     private Producto producto;
 
-    public BigDecimal getSubtotal() {
-        return precioUnitario.multiply(BigDecimal.valueOf(cantidad));
-    }
+    public void calcularSubtotal() {
 
+    if (precioUnitario != null && cantidad != 0) {
+
+        this.subtotal = precioUnitario.multiply(new BigDecimal(cantidad));
+    } else {
+        this.subtotal = BigDecimal.ZERO;
+    }
+   }
 }

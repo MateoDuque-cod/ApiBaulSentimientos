@@ -32,7 +32,7 @@ public class Compra {
     private LocalDate fechaCompra;
 
     @Column (name = "total_compra", nullable = false, precision = 10, scale = 2)
-    private BigDecimal totalCompra;
+    private BigDecimal totalCompra = BigDecimal.ZERO;
 
     @Column (name = "metodo_pago")
     private String metodoPago;

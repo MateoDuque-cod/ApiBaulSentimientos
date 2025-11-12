@@ -30,19 +30,19 @@ public class Producto {
     private String descripcion;
 
     @Column(name = "precio_venta", nullable = false, precision = 10, scale = 2)
-    private BigDecimal precioVenta;
+    private BigDecimal precioVenta = BigDecimal.ZERO;
 
     @Column(name = "costo_promedio", nullable = false, precision = 10, scale = 2)
-    private BigDecimal costoPromedio;
+    private BigDecimal costoPromedio = BigDecimal.ZERO;
 
     @Column(name = "disponible")
     private boolean disponible;
 
-    @Column(name = "stock_minimo")
-    private int stockMinimo;
+    @Column(name = "stock_minimo", nullable = false)
+    private int stockMinimo = 0;
 
-    @Column(name = "stcok_disponible")
-    private int stockDisponible;
+    @Column(name = "stock_disponible", nullable = false)
+    private int stockDisponible = 0;
 
     @Column(name = "fecha_vencimiento")
     @JsonFormat(pattern = "yyyy-MM-dd")

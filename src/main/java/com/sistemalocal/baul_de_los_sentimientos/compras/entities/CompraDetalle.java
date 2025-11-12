@@ -21,14 +21,14 @@ public class CompraDetalle {
     @Column(name = "detalle_compra_id")
     private Integer id;
 
-    @Column(name = "cantidad")
-    private int cantidad;
+    @Column(name = "cantidad", nullable = false)
+    private int cantidad = 0;
 
     @Column(name = "precio_unitario", nullable = false, precision = 10, scale = 2)
-    private BigDecimal precioUnitario;
+    private BigDecimal precioUnitario = BigDecimal.ZERO;
 
     @Column(name = "subtotal", nullable = false, precision = 10, scale = 2)
-    private BigDecimal subtotal;
+    private BigDecimal subtotal = BigDecimal.ZERO;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "compra_id", nullable = false)

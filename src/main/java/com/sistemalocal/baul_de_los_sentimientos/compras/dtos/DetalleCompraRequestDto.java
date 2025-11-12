@@ -12,9 +12,9 @@ public class DetalleCompraRequestDto {
         private Integer productoId;
 
         @JsonProperty("cantidad")
-        private int cantidad;
+        private int cantidad = 0;
         
         @JsonProperty("precio_unitario")
-        private BigDecimal precioUnitario;
+        private BigDecimal precioUnitario = BigDecimal.ZERO;
     
 }

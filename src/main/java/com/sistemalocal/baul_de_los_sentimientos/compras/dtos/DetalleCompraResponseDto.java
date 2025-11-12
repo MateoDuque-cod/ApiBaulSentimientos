@@ -12,12 +12,12 @@ public class DetalleCompraResponseDto {
         private String productoNombre;
 
         @JsonProperty("cantidad")
-        private int cantidad;
+        private int cantidad = 0;
 
         @JsonProperty("precio_unitario")
-        private BigDecimal precioUnitario;
+        private BigDecimal precioUnitario = BigDecimal.ZERO;
 
         @JsonProperty("subtotal")
-        private BigDecimal subtotal;
+        private BigDecimal subtotal = BigDecimal.ZERO;
     
 }

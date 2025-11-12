@@ -17,7 +17,7 @@ public class CompraResponseDto {
 
 
     @JsonProperty("total_compra")
-    private BigDecimal totalCompra;
+    private BigDecimal totalCompra = BigDecimal.ZERO;
 
     @JsonProperty("metodo_pago")
     private String metodoPago;

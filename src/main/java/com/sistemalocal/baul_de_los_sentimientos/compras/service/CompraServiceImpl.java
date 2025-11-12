@@ -13,7 +13,6 @@ import com.sistemalocal.baul_de_los_sentimientos.compras.repository.ProveedorRep
 import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.Producto;
 import com.sistemalocal.baul_de_los_sentimientos.inventario.repository.ProductoRepository;
 
-
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +20,8 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;
+import java.util.Objects;
+
 
 @Service
 public class CompraServiceImpl implements CompraService {
@@ -41,8 +42,9 @@ public class CompraServiceImpl implements CompraService {
     @Transactional
     public CompraResponseDto registrarCompra(CompraRequestDto requestDto) {
 
+        
         // valido y llamo al proveedor
-        Proveedor proveedor = proveedorRepository.findById(requestDto.getProveedorId())
+        Proveedor proveedor = proveedorRepository.findById(Objects.requireNonNull(requestDto.getProveedorId()))
                 .orElseThrow(() -> new RuntimeException("Proveedor no encontrado"));
 
         // creo la compra
@@ -56,7 +58,7 @@ public class CompraServiceImpl implements CompraService {
 
         // aqui se procesan todos los detalles
         for (DetalleCompraRequestDto detalleDto : requestDto.getDetalles()) {
-            Producto producto = productoRepository.findById(detalleDto.getProductoId())
+            Producto producto = productoRepository.findById(Objects.requireNonNull(detalleDto.getProductoId()))
                     .orElseThrow(() -> new RuntimeException("Producto"
                             + detalleDto.getProductoId() + "no encontrado."));
 

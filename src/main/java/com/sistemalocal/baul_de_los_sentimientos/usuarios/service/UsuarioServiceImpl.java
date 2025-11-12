@@ -1,6 +1,7 @@
 package com.sistemalocal.baul_de_los_sentimientos.usuarios.service;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -77,7 +78,7 @@ public class UsuarioServiceImpl implements UsuarioService {
     public Usuario actualizarUsuario(Integer id, ActualizarUsuarioDto actualizarDto) {
 
         // verifico que el usuario exista
-        Usuario usuarioExistente = usuarioRepository.findById(id)
+        Usuario usuarioExistente = usuarioRepository.findById(Objects.requireNonNull(id))
                 .orElseThrow(() -> new IllegalArgumentException("Usuario con id: " + id + " no encontrado."));
 
         // si lo encuentro actualizo los campos
@@ -113,7 +114,7 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Override
     @Transactional
     public Usuario cambiarEstadoUsuario(Integer id, boolean nuevoEstado) {
-        Usuario usuario = usuarioRepository.findById(id)
+        Usuario usuario = usuarioRepository.findById(Objects.requireNonNull(id))
                 .orElseThrow(() -> new IllegalArgumentException("Usuario con id: " + id + " no encontrado"));
 
         usuario.setActivo(nuevoEstado);

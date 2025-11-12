@@ -1,6 +1,7 @@
 package com.sistemalocal.baul_de_los_sentimientos.usuarios.service;
 
 import java.util.List;
+import java.util.Objects;
 
 import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
@@ -27,7 +28,7 @@ public class UsuarioRolServiceImpl implements UsuarioRolService {
     @Override
     public void asignarRolUsuario(AsignarRolDto asignarRolDto) {
 
-        Usuario usuario = usuarioRepository.findById(asignarRolDto.getUsuarioId())
+        Usuario usuario = usuarioRepository.findById(Objects.requireNonNull(asignarRolDto.getUsuarioId()))
                 .orElseThrow(() -> new IllegalArgumentException(
                         "No se encontró el usuario con ID: " + asignarRolDto.getUsuarioId()));
 

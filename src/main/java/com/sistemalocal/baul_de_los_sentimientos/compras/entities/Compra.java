@@ -28,7 +28,7 @@ public class Compra {
     private Integer id;
 
     @Column (name = "fecha_compra")
-    @JsonFormat(pattern = "dd-MM-yyy")
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaCompra;
 
     @Column (name = "total_compra", nullable = false, precision = 10, scale = 2)
@@ -38,7 +38,7 @@ public class Compra {
     private String metodoPago;
 
     @Column(name = "fecha_creacion")
-    @JsonFormat(pattern = "dd-MM-yyy HH:mm")
+    @JsonFormat(pattern ="yyyy-MM-dd HH:mm")
     private LocalDateTime fechaCreacion;
 
 

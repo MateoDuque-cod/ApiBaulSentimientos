@@ -45,15 +45,15 @@ public class Producto {
     private int stockDisponible;
 
     @Column(name = "fecha_vencimiento")
-    @JsonFormat(pattern = "dd-MM-yyy")
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaVencimiento;
 
     @Column(name = "fecha_creacion")
-    @JsonFormat(pattern = "dd-MM-yyy HH:mm")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime fechaCreacion;
 
     @Column(name = "fecha_modificacion")
-    @JsonFormat(pattern = "dd-MM-yyy HH:mm")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime fechaModificacion;
 
     /*@ManyToOne(fetch = FetchType.LAZY)

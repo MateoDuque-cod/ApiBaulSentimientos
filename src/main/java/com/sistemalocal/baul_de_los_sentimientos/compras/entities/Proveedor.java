@@ -37,7 +37,7 @@ public class Proveedor {
     private boolean activo;
 
     @Column(name = "fecha_creacion")
-    @JsonFormat(pattern = "dd-MM-yyy HH:mm")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime fechaCreacion;
 
     @Column(name = "email", length = 100)

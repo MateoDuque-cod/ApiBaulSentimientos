@@ -20,7 +20,7 @@ public class CompraRequestDto {
     private String metodoPago;
 
     @JsonProperty("fecha_compra")
-    @JsonFormat(pattern = "dd-MM-yyyy")
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaCompra;
 
     private List<DetalleCompraRequestDto> detalles;

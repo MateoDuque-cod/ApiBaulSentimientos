@@ -15,5 +15,5 @@ public class ActualizarUsuarioDto {
     private String nombreUsuario;
     private String contrasena;
     private TipoRol rol;
-    private boolean activo;
+    private Boolean activo;
 }

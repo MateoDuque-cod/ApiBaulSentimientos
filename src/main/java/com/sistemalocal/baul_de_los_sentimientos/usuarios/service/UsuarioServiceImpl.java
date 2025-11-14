@@ -85,7 +85,7 @@ public class UsuarioServiceImpl implements UsuarioService {
             usuarioExistente.setContrasena(passwordEncoder.encode(actualizarDto.getContrasena()));
         }
 
-        usuarioExistente.setActivo(actualizarDto.isActivo());
+        usuarioExistente.setActivo(actualizarDto.getActivo());
 
         Usuario usuarioGuardado = usuarioRepository.save(usuarioExistente);
 

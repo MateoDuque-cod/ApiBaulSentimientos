@@ -6,9 +6,11 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.ActualizarUsuarioDto;
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.RegistrarUsuarioDto;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.RegitrarRequestDTO;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.UsuarioResponseDto;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.service.UsuarioService;
+
+import jakarta.persistence.EntityNotFoundException;
 
 import java.util.List;
 
@@ -24,40 +26,40 @@ public class UsuarioController implements UsuarioAPI {
     }
 
     @Override
-    public ResponseEntity<UsuarioResponseDto> registrarUsuario(@RequestBody RegistrarUsuarioDto registrarDto) {
-        UsuarioResponseDto usuarioCreado = usuarioService.registrarUsuarioYRetornarDto(registrarDto);
+    public ResponseEntity<UsuarioResponseDto> registrarUsuario(@RequestBody RegitrarRequestDTO requestDTO) {
+        UsuarioResponseDto usuarioCreado = usuarioService.registrarUsuario(requestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(usuarioCreado);
     }
 
     @Override
-    public ResponseEntity<UsuarioResponseDto> buscarUsuarioPorId(int id) {
-        UsuarioResponseDto usuario = usuarioService.buscarUsuarioPorIdDto(id)
-                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+    public ResponseEntity<UsuarioResponseDto> buscarUsuarioPorId( int id) {
+        UsuarioResponseDto usuario = usuarioService.buscarUsuarioPorId(id)
+                .orElseThrow(() -> new IllegalArgumentException("El usuario con id ["+ id +"] no encontrado."));
         return ResponseEntity.ok(usuario);
     }
 
     @Override
-    public ResponseEntity<UsuarioResponseDto> actualizarUsuario(int id, @RequestBody ActualizarUsuarioDto actualizarDto) {
-        UsuarioResponseDto usuarioActualizado = usuarioService.actualizarUsuarioYRetornarDto(id, actualizarDto);
+    public ResponseEntity<UsuarioResponseDto> actualizarUsuario( int id,@RequestBody  ActualizarUsuarioDto requestDTO) {
+                UsuarioResponseDto usuarioActualizado = usuarioService.actualizarUsuario(id,  requestDTO);
         return ResponseEntity.ok(usuarioActualizado);
     }
 
     @Override
-    public ResponseEntity<UsuarioResponseDto> cambiarEstadoUsuario(int id, @RequestParam boolean activo) {
-        UsuarioResponseDto usuario = usuarioService.cambiarEstadoUsuarioYRetornarDto(id, activo);
+    public ResponseEntity<UsuarioResponseDto> cambiarEstadoUsuario( int id,@RequestParam("nuevoEstado") boolean nuevoEstado) {
+        UsuarioResponseDto usuario = usuarioService.cambiarEstadoUsuario(id, nuevoEstado);
         return ResponseEntity.ok(usuario);
     }
 
     @Override
     public ResponseEntity<List<UsuarioResponseDto>> getAllUsuarios() {
-        List<UsuarioResponseDto> response = usuarioService.listarUsuariosDto();
-        return ResponseEntity.ok(response);
+        List<UsuarioResponseDto> lista = usuarioService.listarUsuarios();
+        return ResponseEntity.ok(lista);
     }
 
     @Override
-    public ResponseEntity<UsuarioResponseDto> buscarPorNombreUsuario(String nombreUsuario) {
-        UsuarioResponseDto usuario = usuarioService.buscarPorNombreUsuarioDto(nombreUsuario)
-                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+    public ResponseEntity<UsuarioResponseDto> buscarPorNombreUsuario(@PathVariable("nombreUsuario") String nombreUsuario) {
+        UsuarioResponseDto usuario = usuarioService.buscarPorNombreUsuario(nombreUsuario)
+        .orElseThrow(() -> new EntityNotFoundException("El Usuario [ "+ nombreUsuario +" ] no existe."));
         return ResponseEntity.ok(usuario);
     }
 

@@ -6,8 +6,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import com.sistemalocal.baul_de_los_sentimientos.security.auth.dto.AuthResponseDto;
-import com.sistemalocal.baul_de_los_sentimientos.security.auth.dto.ErrorResponse;
 import com.sistemalocal.baul_de_los_sentimientos.security.auth.dto.LoginRequestDto;
+import com.sistemalocal.baul_de_los_sentimientos.security.configurations.exceptions.ErrorResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;

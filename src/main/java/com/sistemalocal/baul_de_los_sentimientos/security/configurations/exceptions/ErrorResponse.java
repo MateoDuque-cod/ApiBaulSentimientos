@@ -1,4 +1,4 @@
-package com.sistemalocal.baul_de_los_sentimientos.security.auth.dto;
+package com.sistemalocal.baul_de_los_sentimientos.security.configurations.exceptions;
 
 import java.time.LocalDateTime;
 

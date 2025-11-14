@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.ActualizarUsuarioDto;
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.RegistrarUsuarioDto;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.RegitrarRequestDTO;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.UsuarioResponseDto;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 
@@ -28,7 +28,7 @@ public interface UsuarioAPI {
                             @ApiResponse(responseCode = "403", description = "No tiene permisos para registrar usuarios.")
                     })
     @PostMapping(value = "/registrar", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<UsuarioResponseDto> registrarUsuario(@RequestBody RegistrarUsuarioDto registrarDto);
+    ResponseEntity<UsuarioResponseDto> registrarUsuario(@RequestBody RegitrarRequestDTO requestDTO);
 
     @Operation(tags = {
             "Usuarios" }, summary = "Buscar por id.", description = "Buscar un usuario por el id.", responses = {
@@ -38,7 +38,7 @@ public interface UsuarioAPI {
                     @ApiResponse(responseCode = "404", description = "id no encontrado.")
             })
     @GetMapping(value = "/buscar/id/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<UsuarioResponseDto> buscarUsuarioPorId(@PathVariable int id);
+    ResponseEntity<UsuarioResponseDto> buscarUsuarioPorId(@PathVariable("id") int id);
 
     @Operation(tags = {
             "Usuarios" }, summary = "Actualizar usuarios.", description = "Permite actualizar los datos de usuarios existentes\n"
@@ -50,8 +50,8 @@ public interface UsuarioAPI {
                             @ApiResponse(responseCode = "404", description = "no se ha encontrado el usuario a actualizar.")
                     })
     @PostMapping(value = "/{id}/actualizar", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<UsuarioResponseDto> actualizarUsuario(@PathVariable int id,
-            @RequestBody ActualizarUsuarioDto actualizarDto);
+    ResponseEntity<UsuarioResponseDto> actualizarUsuario(@PathVariable("id") int id,
+            @RequestBody ActualizarUsuarioDto requestDTO);
 
     @Operation(tags = {
             "Usuarios" }, summary = "Activar o Desactivar usuarios.", description = "Permite cambiar el estado del usuario activado/desactivado.\n"
@@ -61,8 +61,8 @@ public interface UsuarioAPI {
                             @ApiResponse(responseCode = "403", description = "No tienes permisos para cambiar estados."),
                             @ApiResponse(responseCode = "404", description = "no se ha encontrado el usuario a actualizar.")
                     })
-    @PatchMapping(value = "/{id}/estado", produces = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<UsuarioResponseDto> cambiarEstadoUsuario(@PathVariable int id, @RequestParam boolean activo);
+    @PatchMapping(value = "/{id}/nuevoEstado", produces = MediaType.APPLICATION_JSON_VALUE)
+    ResponseEntity<UsuarioResponseDto> cambiarEstadoUsuario(@PathVariable("id") int id, @RequestParam("nuevoEstado") boolean nuevoEstado);
 
     @Operation(tags = {
             "Usuarios" }, summary = "Listar todos los usuarios", description = "Permite listar todos los usuarios registrados en el sistema.\n"
@@ -86,5 +86,5 @@ public interface UsuarioAPI {
                     @ApiResponse(responseCode = "404", description = "nombre no encontrado.")
             })
     @GetMapping(value = "/buscar/nombre-usuario/{nombreUsuario}", produces = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<UsuarioResponseDto> buscarPorNombreUsuario(@PathVariable String nombreUsuario);
+    ResponseEntity<UsuarioResponseDto> buscarPorNombreUsuario(@PathVariable("nombreUsuario") String nombreUsuario);
 }

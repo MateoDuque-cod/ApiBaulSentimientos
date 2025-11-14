@@ -10,6 +10,7 @@ import java.util.List;
 
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 
+
 @Data
 @Builder
 @NoArgsConstructor
@@ -20,7 +21,7 @@ public class UsuarioResponseDto {
     private String nombreUsuario;
     private LocalDateTime fechaCreacion;
     private boolean activo;
-    private List<String> roles;
+    private List<String> rol;
     
     public static UsuarioResponseDto fromEntity(Usuario usuario) {
         
@@ -30,7 +31,7 @@ public class UsuarioResponseDto {
                 .nombreUsuario(usuario.getNombreUsuario())
                 .fechaCreacion(usuario.getFechaCreacion())
                 .activo(usuario.isActivo())
-                .roles(usuario.getRoles())
+                .rol(usuario.getRoles())
                 .build();
     }
 }

@@ -9,8 +9,6 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.dao.DataIntegrityViolationException;
 
-import com.sistemalocal.baul_de_los_sentimientos.security.auth.dto.ErrorResponse;
-
 import java.util.stream.Collectors;
 
 @ControllerAdvice
@@ -52,10 +50,6 @@ public class GlobalExceptionHandler {
     
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleGenericException(Exception e) {
-        // VALIDACION PARA CONSOLA
-        System.err.println("Error interno: " + e.getClass().getSimpleName() + " - " + e.getMessage());
-        
-
         ErrorResponse error = new ErrorResponse("ERROR_INTERNO", "Error en el servidor");
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
     }

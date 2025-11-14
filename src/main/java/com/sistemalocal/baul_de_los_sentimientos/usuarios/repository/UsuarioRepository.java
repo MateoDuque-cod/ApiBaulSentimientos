@@ -27,4 +27,5 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 
     @Query("select us from Usuario us left join fetch us.usuarioRoles ur left join fetch ur.rol where us.id = :id")
     Optional<Usuario> findByIdWithRoles(@Param("id") Integer id);
+
 }

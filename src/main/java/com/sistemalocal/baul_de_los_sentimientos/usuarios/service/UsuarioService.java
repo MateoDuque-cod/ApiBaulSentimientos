@@ -11,8 +11,6 @@ public interface UsuarioService {
 
     UsuarioResponseDto actualizarUsuario(Integer id, ActualizarUsuarioDto requestDTO);
 
-    UsuarioResponseDto cambiarEstadoUsuario(Integer id, boolean nuevoEstado);
-
     List<UsuarioResponseDto> listarUsuarios();
 
     Optional<UsuarioResponseDto> buscarPorNombreUsuario(String nombreUsuario);

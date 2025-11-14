@@ -93,19 +93,6 @@ public class UsuarioServiceImpl implements UsuarioService {
     }
 
     @Override
-    @Transactional
-    public UsuarioResponseDto cambiarEstadoUsuario(Integer id, boolean nuevoEstado) {
-        Usuario usuario = usuarioRepository.findById(Objects.requireNonNull(id))
-                .orElseThrow(() -> new IllegalArgumentException("Usuario con id: " + id + " no encontrado"));
-
-        usuario.setActivo(nuevoEstado);
-
-        Usuario usuarioActualizado = usuarioRepository.save(usuario);
-
-        return UsuarioResponseDto.fromEntity(usuarioActualizado);
-    }
-
-    @Override
     @Transactional(readOnly = true)
     public List<UsuarioResponseDto> listarUsuarios() {
         return usuarioRepository.findAll().stream()

@@ -41,7 +41,7 @@ public interface UsuarioAPI {
     ResponseEntity<UsuarioResponseDto> buscarUsuarioPorId(@PathVariable("id") int id);
 
     @Operation(tags = {
-            "Usuarios" }, summary = "Actualizar usuarios.", description = "Permite actualizar los datos de usuarios existentes\n"
+            "Usuarios" }, summary = "Actualizar usuarios.", description = "Permite actualizar todos los datos de usuarios existentes\n"
                     +
                     "Solo los usuarios con rol ADMIN pueden actualizar usuarios.", responses = {
                             @ApiResponse(responseCode = "200", description = "Usuario actualizado correctamente.", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = UsuarioResponseDto.class))),
@@ -52,17 +52,6 @@ public interface UsuarioAPI {
     @PostMapping(value = "/{id}/actualizar", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<UsuarioResponseDto> actualizarUsuario(@PathVariable("id") int id,
             @RequestBody ActualizarUsuarioDto requestDTO);
-
-    @Operation(tags = {
-            "Usuarios" }, summary = "Activar o Desactivar usuarios.", description = "Permite cambiar el estado del usuario activado/desactivado.\n"
-                    +
-                    "Solo los usuarios con rol ADMIN pueden actualizar usuarios.", responses = {
-                            @ApiResponse(responseCode = "200", description = "El estado ha sido actualizado correctamente.", content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = UsuarioResponseDto.class))),
-                            @ApiResponse(responseCode = "403", description = "No tienes permisos para cambiar estados."),
-                            @ApiResponse(responseCode = "404", description = "no se ha encontrado el usuario a actualizar.")
-                    })
-    @PatchMapping(value = "/{id}/nuevoEstado", produces = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<UsuarioResponseDto> cambiarEstadoUsuario(@PathVariable("id") int id, @RequestParam("nuevoEstado") boolean nuevoEstado);
 
     @Operation(tags = {
             "Usuarios" }, summary = "Listar todos los usuarios", description = "Permite listar todos los usuarios registrados en el sistema.\n"

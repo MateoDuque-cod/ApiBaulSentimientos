@@ -45,12 +45,6 @@ public class UsuarioController implements UsuarioAPI {
     }
 
     @Override
-    public ResponseEntity<UsuarioResponseDto> cambiarEstadoUsuario( int id,@RequestParam("nuevoEstado") boolean nuevoEstado) {
-        UsuarioResponseDto usuario = usuarioService.cambiarEstadoUsuario(id, nuevoEstado);
-        return ResponseEntity.ok(usuario);
-    }
-
-    @Override
     public ResponseEntity<List<UsuarioResponseDto>> getAllUsuarios() {
         List<UsuarioResponseDto> lista = usuarioService.listarUsuarios();
         return ResponseEntity.ok(lista);

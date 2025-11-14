@@ -20,7 +20,7 @@ public class UsuarioResponseDto {
     private String nombre;
     private String nombreUsuario;
     private LocalDateTime fechaCreacion;
-    private boolean activo;
+    private Boolean activo;
     private List<String> rol;
     
     public static UsuarioResponseDto fromEntity(Usuario usuario) {

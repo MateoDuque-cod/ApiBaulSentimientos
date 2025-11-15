@@ -29,14 +29,16 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado: " + nombreUsuario));
 
-        if (!usuario.isActivo()) {
+        if (usuario.getActivo() == null || !usuario.getActivo()) {
             throw new DisabledException("Usuario desactivado: " + nombreUsuario);
         }
 
         return User.builder()
                 .username(usuario.getNombreUsuario())
                 .password(usuario.getContrasena())
-                .roles(usuario.getRoles().toArray(new String[0]))
+                .roles(usuario.getRoles().stream()
+                        .map(Enum::name)
+                        .toArray(String[]::new))
                 .build();
     }
 

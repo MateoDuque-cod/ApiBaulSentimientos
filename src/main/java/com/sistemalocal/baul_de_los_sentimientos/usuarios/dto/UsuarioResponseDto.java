@@ -31,7 +31,7 @@ public class UsuarioResponseDto {
                 .nombre(u.getNombre())
                 .nombreUsuario(u.getNombreUsuario())
                 .fechaCreacion(u.getFechaCreacion())
-                .activo(u.isActivo())
+                .activo(u.getActivo())
                 .roles(u.getRoles())
                 .build();
     }

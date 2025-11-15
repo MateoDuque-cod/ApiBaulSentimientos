@@ -20,7 +20,7 @@ public interface UsuarioAPI {
             "Usuarios" }, summary = "Registrar Usuario Nuevo.", description = "Permite registrar un nuevo usuario en el sistema.\n"
                     +
                     "Solo los usuarios con rol ADMIN pueden acceder a esta funcionalidad.", responses = {
-                            @ApiResponse(responseCode = "200", description = "Usuario creado exitosamente.", content = {
+                            @ApiResponse(responseCode = "201", description = "Usuario creado exitosamente.", content = {
                                     @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = Usuario.class))
                             }),
                             @ApiResponse(responseCode = "400", description = "datos invalidos o el usuario ya existe."),

@@ -18,7 +18,7 @@ import jakarta.persistence.*;
 @AllArgsConstructor
 @Entity
 @Table(name = "usuario")
-@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 public class Usuario {
 
     @Id
@@ -40,7 +40,7 @@ public class Usuario {
     private LocalDateTime fechaCreacion;
 
     @Column(name = "activo")
-    private boolean activo;
+    private Boolean activo;
 
     @OneToMany(mappedBy = "usuario", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JsonIgnoreProperties("usuario")
@@ -51,6 +51,7 @@ public class Usuario {
         this.fechaCreacion = LocalDateTime.now();
     }
 
+    @JsonIgnore
     public List<TipoRol> getRoles() {
         return usuarioRoles.stream()
                 .map(usuaRol -> usuaRol.getRol().getTipoRol())
@@ -58,18 +59,20 @@ public class Usuario {
     }
 
     public void agregarRol(Rol rol) {
-        
+
         if (this.usuarioRoles == null) {
             this.usuarioRoles = new ArrayList<>();
         }
 
         boolean rolExiste = this.usuarioRoles.stream()
-                .anyMatch(usuarioRol -> usuarioRol.getRol().getId().equals(rol.getId()));
+                .map(ur -> ur.getRol().getTipoRol())
+                .anyMatch(tr -> tr == rol.getTipoRol());
 
         if (!rolExiste) {
             UsuarioRol usuarioRol = new UsuarioRol(this, rol);
             this.usuarioRoles.add(usuarioRol);
         }
+
     }
 
 }

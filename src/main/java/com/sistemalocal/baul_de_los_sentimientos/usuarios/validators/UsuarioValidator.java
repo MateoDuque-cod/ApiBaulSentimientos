@@ -28,7 +28,7 @@ public class UsuarioValidator {
             throw new IllegalArgumentException("El nombre de usuario es obligatorio.");
         }
 
-        String nombreUsuarioNormalizado = dto.getNombreUsuario().trim().toLowerCase();
+        String nombreUsuarioNormalizado = dto.getNombreUsuario().trim().toUpperCase();
 
         // nombres de usuarios duplicados
         if (usuarioRepository.existsByNombreUsuario(nombreUsuarioNormalizado)) {
@@ -61,9 +61,9 @@ public class UsuarioValidator {
         // nombreUsuario
         if (dto.getNombreUsuario() != null && !dto.getNombreUsuario().isBlank()) {
 
-            String nuevoNombreU = dto.getNombreUsuario().trim().toLowerCase();
+            String nuevoNombreU = dto.getNombreUsuario().trim().toUpperCase();
 
-            String actualNombreU = actual.getNombreUsuario().toLowerCase();
+            String actualNombreU = actual.getNombreUsuario().toUpperCase();
 
             // evitar espacios y cambios de case
             if (!nuevoNombreU.equals(actualNombreU)) {

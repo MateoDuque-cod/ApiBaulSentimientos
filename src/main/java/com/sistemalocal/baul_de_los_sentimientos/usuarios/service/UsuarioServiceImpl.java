@@ -45,18 +45,17 @@ public class UsuarioServiceImpl implements UsuarioService {
 
         Usuario u = new Usuario();
         u.setNombre(requestDTO.getNombre());
-        u.setNombreUsuario(requestDTO.getNombreUsuario().trim().toLowerCase());
+        u.setNombreUsuario(requestDTO.getNombreUsuario().trim().toUpperCase());
         u.setActivo(true);
 
         if (requestDTO.getContrasena() != null && !requestDTO.getContrasena().isEmpty()) {
             u.setContrasena(passwordEncoder.encode(requestDTO.getContrasena()));
         }
-
-        Usuario usuarioSave = usuarioRepository.save(u);
-
         Rol rol = rolService.buscarPorTipoRol(requestDTO.getRol());
 
         u.agregarRol(rol);
+
+        Usuario usuarioSave = usuarioRepository.save(u);
 
         return UsuarioResponseDto.fromEntity(usuarioSave);
     }
@@ -71,14 +70,14 @@ public class UsuarioServiceImpl implements UsuarioService {
         usuarioValidator.validarActualizacion(id, requestDTO, u);
 
         if (requestDTO.getNombre() != null) {
-            
+
             u.setNombre(requestDTO.getNombre());
 
         }
 
         if (requestDTO.getNombreUsuario() != null && !requestDTO.getNombreUsuario().isBlank()) {
 
-            String nuevoNombreUsuario = requestDTO.getNombreUsuario().trim().toLowerCase();
+            String nuevoNombreUsuario = requestDTO.getNombreUsuario().trim().toUpperCase();
             u.setNombreUsuario(nuevoNombreUsuario);
         }
 
@@ -86,7 +85,9 @@ public class UsuarioServiceImpl implements UsuarioService {
             u.setContrasena(passwordEncoder.encode(requestDTO.getContrasena()));
         }
 
-        u.setActivo(requestDTO.getActivo());
+        if (requestDTO.getActivo() != null) {
+            u.setActivo(requestDTO.getActivo());
+        }
 
         Usuario usuarioSave = usuarioRepository.save(u);
 

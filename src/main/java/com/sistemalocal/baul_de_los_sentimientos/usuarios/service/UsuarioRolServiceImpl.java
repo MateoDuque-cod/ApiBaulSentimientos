@@ -6,7 +6,7 @@ import java.util.Objects;
 import org.springframework.stereotype.Service;
 import jakarta.transaction.Transactional;
 
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.AsignarRolDto;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.AsignarRolRequestDTO;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Rol;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.UsuarioRol;
@@ -26,7 +26,7 @@ public class UsuarioRolServiceImpl implements UsuarioRolService {
     }
 
     @Override
-    public void asignarRolUsuario(AsignarRolDto asignarRolDto) {
+    public void asignarRolUsuario(AsignarRolRequestDTO asignarRolDto) {
 
         Usuario usuario = usuarioRepository.findById(Objects.requireNonNull(asignarRolDto.getUsuarioId()))
                 .orElseThrow(() -> new IllegalArgumentException(

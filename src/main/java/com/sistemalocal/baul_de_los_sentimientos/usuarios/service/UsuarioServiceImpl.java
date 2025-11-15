@@ -8,8 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.ActualizarUsuarioDto;
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.RegitrarRequestDTO;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.UsuarioRequestDTO;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.UsuarioResponseDto;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Rol;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
@@ -40,56 +39,58 @@ public class UsuarioServiceImpl implements UsuarioService {
 
     @Override
     @Transactional
-    public UsuarioResponseDto registrarUsuario(RegitrarRequestDTO registrarDto) {
+    public UsuarioResponseDto registrarUsuario(UsuarioRequestDTO requestDTO) {
 
-        usuarioValidator.validarRegistro(registrarDto);
+        usuarioValidator.validarRegistro(requestDTO);
 
-        Usuario usuario = new Usuario();
-        usuario.setNombre(registrarDto.getNombre());
-        usuario.setNombreUsuario(registrarDto.getNombreUsuario().trim().toLowerCase());
-        usuario.setActivo(true);
+        Usuario u = new Usuario();
+        u.setNombre(requestDTO.getNombre());
+        u.setNombreUsuario(requestDTO.getNombreUsuario().trim().toLowerCase());
+        u.setActivo(true);
 
-        if (registrarDto.getContrasena() != null && !registrarDto.getContrasena().isEmpty()) {
-            usuario.setContrasena(passwordEncoder.encode(registrarDto.getContrasena()));
+        if (requestDTO.getContrasena() != null && !requestDTO.getContrasena().isEmpty()) {
+            u.setContrasena(passwordEncoder.encode(requestDTO.getContrasena()));
         }
 
-        Usuario usuarioGuardado = usuarioRepository.save(usuario);
+        Usuario usuarioSave = usuarioRepository.save(u);
 
-        Rol rol = rolService.buscarPorTipoRol(registrarDto.getRol());
+        Rol rol = rolService.buscarPorTipoRol(requestDTO.getRol());
 
-        usuario.agregarRol(rol);
+        u.agregarRol(rol);
 
-        return UsuarioResponseDto.fromEntity(usuarioGuardado);
+        return UsuarioResponseDto.fromEntity(usuarioSave);
     }
 
     @Override
     @Transactional
-    public UsuarioResponseDto actualizarUsuario(Integer id, ActualizarUsuarioDto actualizarDto) {
+    public UsuarioResponseDto actualizarUsuario(Integer id, UsuarioRequestDTO requestDTO) {
 
-        Usuario usuarioExistente = usuarioRepository.findById(Objects.requireNonNull(id))
+        Usuario u = usuarioRepository.findById(Objects.requireNonNull(id))
                 .orElseThrow(() -> new IllegalArgumentException("Usuario con id: " + id + " no encontrado."));
 
-        usuarioValidator.validarActualizacion(id, actualizarDto, usuarioExistente);
+        usuarioValidator.validarActualizacion(id, requestDTO, u);
 
-        if (actualizarDto.getNombre() != null) {
-            usuarioExistente.setNombre(actualizarDto.getNombre());
+        if (requestDTO.getNombre() != null) {
+            
+            u.setNombre(requestDTO.getNombre());
+
         }
 
-        if (actualizarDto.getNombreUsuario() != null && !actualizarDto.getNombreUsuario().isBlank()) {
+        if (requestDTO.getNombreUsuario() != null && !requestDTO.getNombreUsuario().isBlank()) {
 
-            String nuevoNombreUsuario = actualizarDto.getNombreUsuario().trim().toLowerCase();
-            usuarioExistente.setNombreUsuario(nuevoNombreUsuario);
+            String nuevoNombreUsuario = requestDTO.getNombreUsuario().trim().toLowerCase();
+            u.setNombreUsuario(nuevoNombreUsuario);
         }
 
-        if (actualizarDto.getContrasena() != null && !actualizarDto.getContrasena().trim().isEmpty()) {
-            usuarioExistente.setContrasena(passwordEncoder.encode(actualizarDto.getContrasena()));
+        if (requestDTO.getContrasena() != null && !requestDTO.getContrasena().trim().isEmpty()) {
+            u.setContrasena(passwordEncoder.encode(requestDTO.getContrasena()));
         }
 
-        usuarioExistente.setActivo(actualizarDto.getActivo());
+        u.setActivo(requestDTO.getActivo());
 
-        Usuario usuarioGuardado = usuarioRepository.save(usuarioExistente);
+        Usuario usuarioSave = usuarioRepository.save(u);
 
-        return UsuarioResponseDto.fromEntity(usuarioGuardado);
+        return UsuarioResponseDto.fromEntity(usuarioSave);
     }
 
     @Override

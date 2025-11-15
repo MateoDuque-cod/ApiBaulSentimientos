@@ -7,9 +7,9 @@ import java.util.Optional;
 
 public interface UsuarioService {
 
-    UsuarioResponseDto registrarUsuario(RegitrarRequestDTO requestDTO); 
+    UsuarioResponseDto registrarUsuario(UsuarioRequestDTO requestDTO); 
 
-    UsuarioResponseDto actualizarUsuario(Integer id, ActualizarUsuarioDto requestDTO);
+    UsuarioResponseDto actualizarUsuario(Integer id, UsuarioRequestDTO requestDTO);
 
     List<UsuarioResponseDto> listarUsuarios();
 

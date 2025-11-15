@@ -10,8 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.ActualizarUsuarioDto;
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.RegitrarRequestDTO;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.UsuarioRequestDTO;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.UsuarioResponseDto;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 
@@ -27,8 +26,9 @@ public interface UsuarioAPI {
                             @ApiResponse(responseCode = "400", description = "datos invalidos o el usuario ya existe."),
                             @ApiResponse(responseCode = "403", description = "No tiene permisos para registrar usuarios.")
                     })
-    @PostMapping(value = "/registrar", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<UsuarioResponseDto> registrarUsuario(@RequestBody RegitrarRequestDTO requestDTO);
+   
+                    @PostMapping(value = "/registrar", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
+    ResponseEntity<UsuarioResponseDto> registrarUsuario(@RequestBody UsuarioRequestDTO requestDTO);
 
     @Operation(tags = {
             "Usuarios" }, summary = "Buscar por id.", description = "Buscar un usuario por el id.", responses = {
@@ -37,7 +37,8 @@ public interface UsuarioAPI {
                     @ApiResponse(responseCode = "403", description = "No tienes permisos para buscar usuarios."),
                     @ApiResponse(responseCode = "404", description = "id no encontrado.")
             })
-    @GetMapping(value = "/buscar/id/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
+   
+            @GetMapping(value = "/buscar/id/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<UsuarioResponseDto> buscarUsuarioPorId(@PathVariable("id") int id);
 
     @Operation(tags = {
@@ -49,9 +50,10 @@ public interface UsuarioAPI {
                             @ApiResponse(responseCode = "403", description = "No tiene permisos para actualizar usuarios."),
                             @ApiResponse(responseCode = "404", description = "no se ha encontrado el usuario a actualizar.")
                     })
-    @PostMapping(value = "/{id}/actualizar", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
+   
+                    @PostMapping(value = "/{id}/actualizar", produces = MediaType.APPLICATION_JSON_VALUE, consumes = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<UsuarioResponseDto> actualizarUsuario(@PathVariable("id") int id,
-            @RequestBody ActualizarUsuarioDto requestDTO);
+            @RequestBody UsuarioRequestDTO requestDTO);
 
     @Operation(tags = {
             "Usuarios" }, summary = "Listar todos los usuarios", description = "Permite listar todos los usuarios registrados en el sistema.\n"
@@ -64,7 +66,8 @@ public interface UsuarioAPI {
             @ApiResponse(responseCode = "403", description = "No tienes permisos para ver la lista de usuarios.")
                     }
             )
-    @GetMapping(value = "/listar-usuarios", produces = MediaType.APPLICATION_JSON_VALUE)
+   
+            @GetMapping(value = "/listar-usuarios", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<List<UsuarioResponseDto>> getAllUsuarios();
 
     @Operation(tags = {
@@ -74,6 +77,7 @@ public interface UsuarioAPI {
                     @ApiResponse(responseCode = "403", description = "No tienes permisos para buscar usuarios."),
                     @ApiResponse(responseCode = "404", description = "nombre no encontrado.")
             })
-    @GetMapping(value = "/buscar/nombre-usuario/{nombreUsuario}", produces = MediaType.APPLICATION_JSON_VALUE)
+   
+            @GetMapping(value = "/buscar/nombre-usuario/{nombreUsuario}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<UsuarioResponseDto> buscarPorNombreUsuario(@PathVariable("nombreUsuario") String nombreUsuario);
 }

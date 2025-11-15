@@ -5,8 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.ActualizarUsuarioDto;
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.RegitrarRequestDTO;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.UsuarioRequestDTO;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.UsuarioResponseDto;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.service.UsuarioService;
 
@@ -26,7 +25,7 @@ public class UsuarioController implements UsuarioAPI {
     }
 
     @Override
-    public ResponseEntity<UsuarioResponseDto> registrarUsuario(@RequestBody RegitrarRequestDTO requestDTO) {
+    public ResponseEntity<UsuarioResponseDto> registrarUsuario(@RequestBody UsuarioRequestDTO requestDTO) {
         UsuarioResponseDto usuarioCreado = usuarioService.registrarUsuario(requestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(usuarioCreado);
     }
@@ -39,7 +38,7 @@ public class UsuarioController implements UsuarioAPI {
     }
 
     @Override
-    public ResponseEntity<UsuarioResponseDto> actualizarUsuario( int id,@RequestBody  ActualizarUsuarioDto requestDTO) {
+    public ResponseEntity<UsuarioResponseDto> actualizarUsuario( int id,@RequestBody  UsuarioRequestDTO requestDTO) {
                 UsuarioResponseDto usuarioActualizado = usuarioService.actualizarUsuario(id,  requestDTO);
         return ResponseEntity.ok(usuarioActualizado);
     }

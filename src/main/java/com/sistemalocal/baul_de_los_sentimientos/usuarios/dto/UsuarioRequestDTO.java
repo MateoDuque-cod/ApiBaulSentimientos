@@ -9,8 +9,7 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class ActualizarUsuarioDto {
-
+public class UsuarioRequestDTO {
     private String nombre;
     private String nombreUsuario;
     private String contrasena;

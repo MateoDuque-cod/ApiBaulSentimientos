@@ -51,9 +51,9 @@ public class Usuario {
         this.fechaCreacion = LocalDateTime.now();
     }
 
-    public List<String> getRoles() {
+    public List<TipoRol> getRoles() {
         return usuarioRoles.stream()
-                .map(usuaRol -> usuaRol.getRol().getTipoRol().name())
+                .map(usuaRol -> usuaRol.getRol().getTipoRol())
                 .toList();
     }
 

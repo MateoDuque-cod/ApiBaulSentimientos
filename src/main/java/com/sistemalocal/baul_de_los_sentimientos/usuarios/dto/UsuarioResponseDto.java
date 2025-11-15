@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.TipoRol;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 
 
@@ -21,17 +22,17 @@ public class UsuarioResponseDto {
     private String nombreUsuario;
     private LocalDateTime fechaCreacion;
     private Boolean activo;
-    private List<String> rol;
+    private List<TipoRol> roles;
     
-    public static UsuarioResponseDto fromEntity(Usuario usuario) {
+    public static UsuarioResponseDto fromEntity(Usuario u) {
         
         return UsuarioResponseDto.builder()
-                .id(usuario.getId())
-                .nombre(usuario.getNombre())
-                .nombreUsuario(usuario.getNombreUsuario())
-                .fechaCreacion(usuario.getFechaCreacion())
-                .activo(usuario.isActivo())
-                .rol(usuario.getRoles())
+                .id(u.getId())
+                .nombre(u.getNombre())
+                .nombreUsuario(u.getNombreUsuario())
+                .fechaCreacion(u.getFechaCreacion())
+                .activo(u.isActivo())
+                .roles(u.getRoles())
                 .build();
     }
 }

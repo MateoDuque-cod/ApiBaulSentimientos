@@ -2,8 +2,7 @@ package com.sistemalocal.baul_de_los_sentimientos.usuarios.validators;
 
 import org.springframework.stereotype.Component;
 
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.ActualizarUsuarioDto;
-import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.RegitrarRequestDTO;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.dto.UsuarioRequestDTO;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.repository.UsuarioRepository;
 
@@ -17,7 +16,7 @@ public class UsuarioValidator {
         this.usuarioRepository = usuarioRepository;
     }
 
-    public void validarRegistro(RegitrarRequestDTO dto) {
+    public void validarRegistro(UsuarioRequestDTO dto) {
 
         // nombre obligatorio
         if (dto.getNombre() == null || dto.getNombre().isBlank()) {
@@ -52,14 +51,14 @@ public class UsuarioValidator {
     }
 
 
-    public void validarActualizacion(Integer id, ActualizarUsuarioDto dto, Usuario actual) {
+    public void validarActualizacion(Integer id, UsuarioRequestDTO dto, Usuario actual) {
 
         // nombre vacio
         if (dto.getNombre() != null && dto.getNombre().isBlank()) {
             throw new IllegalArgumentException("El nombre no puede estar vacío.");
         }
 
-        // nombreUsuario (si viene)
+        // nombreUsuario
         if (dto.getNombreUsuario() != null && !dto.getNombreUsuario().isBlank()) {
 
             String nuevoNombreU = dto.getNombreUsuario().trim().toLowerCase();
@@ -84,6 +83,8 @@ public class UsuarioValidator {
                 throw new IllegalArgumentException("La contraseña debe tener mínimo 4 caracteres.");
             }
         }
+
+        
     }
 
 

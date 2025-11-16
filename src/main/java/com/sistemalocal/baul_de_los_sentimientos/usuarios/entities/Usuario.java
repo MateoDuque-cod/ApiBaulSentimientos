@@ -60,10 +60,6 @@ public class Usuario {
 
     public void agregarRol(Rol rol) {
 
-        if (this.usuarioRoles == null) {
-            this.usuarioRoles = new ArrayList<>();
-        }
-
         boolean rolExiste = this.usuarioRoles.stream()
                 .map(ur -> ur.getRol().getTipoRol())
                 .anyMatch(tr -> tr == rol.getTipoRol());

@@ -1,6 +1,5 @@
 package com.sistemalocal.baul_de_los_sentimientos.usuarios.entities;
 
-import java.util.ArrayList;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -45,16 +44,5 @@ public class UsuarioRol {
     public UsuarioRol(Usuario usuario, Rol rol) {
         this.usuario = usuario;
         this.rol = rol;
-        
-        // esta validacion es para evitar el error de referencia nula
-        if (usuario.getUsuarioRoles() == null) {
-            usuario.setUsuarioRoles(new ArrayList<>());
-        }
-        usuario.getUsuarioRoles().add(this);
-        
-        if (rol.getUsuarioRol() == null) {
-            rol.setUsuarioRol(new ArrayList<>());
-        }
-        rol.getUsuarioRol().add(this);
     }
 }

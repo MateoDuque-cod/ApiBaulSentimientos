@@ -9,6 +9,8 @@ import com.sistemalocal.baul_de_los_sentimientos.compras.entities.Proveedor;
 public interface ProveedorRepository extends JpaRepository<Proveedor, Integer> {
 
     boolean existsByNombre(String nombre);
-    
+
     boolean existsById(int id);
+
+    boolean existsByEmail(String email);
 }

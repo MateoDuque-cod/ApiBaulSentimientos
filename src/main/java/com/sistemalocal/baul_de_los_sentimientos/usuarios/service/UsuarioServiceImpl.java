@@ -89,7 +89,7 @@ public class UsuarioServiceImpl implements UsuarioService {
             u.setActivo(requestDTO.getActivo());
         }
 
-        Usuario usuarioSave = usuarioRepository.save(u);
+        Usuario usuarioSave = usuarioRepository.save(Objects.requireNonNull(u));
 
         return UsuarioResponseDto.fromEntity(usuarioSave);
     }

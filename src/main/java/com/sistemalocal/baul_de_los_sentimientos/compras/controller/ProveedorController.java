@@ -13,6 +13,8 @@ import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.ProveedorRequestDT
 import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.ProveedorResponseDTO;
 import com.sistemalocal.baul_de_los_sentimientos.compras.service.ProveedorService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/proveedores")
 @PreAuthorize("hasRole('ADMIN')")
@@ -25,7 +27,7 @@ public class ProveedorController implements ProveedorApi {
     }
 
     @Override
-    public ResponseEntity<ProveedorResponseDTO> createProveedor(@RequestBody ProveedorRequestDTO requestDTO) {
+    public ResponseEntity<ProveedorResponseDTO> createProveedor(@RequestBody @Valid ProveedorRequestDTO requestDTO) {
 
         ProveedorResponseDTO save = proveedorService.createProveedor(requestDTO);
         return ResponseEntity.status(201).body(save);

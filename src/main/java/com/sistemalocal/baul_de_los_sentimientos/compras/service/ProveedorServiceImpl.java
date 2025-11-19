@@ -46,6 +46,7 @@ public class ProveedorServiceImpl implements ProveedorService {
         p.setDireccion(requestDTO.getDireccion());
         p.setEmail(requestDTO.getEmail());
         p.setActivo(true);
+        p.setTelFromString(requestDTO.getTelefonos());
 
         Proveedor proveedorSave = proveedorRepository.save(p);
 
@@ -99,6 +100,10 @@ public class ProveedorServiceImpl implements ProveedorService {
             p.setDireccion(requestDTO.getDireccion());
         }
 
+        if (requestDTO.getTelefonos() != null) {
+            p.setTelFromString(requestDTO.getTelefonos());
+        }
+
         Proveedor pUpdate = proveedorRepository.save(Objects.requireNonNull(p));
 
         return ProveedorResponseDTO.fromEntity(pUpdate);
@@ -126,7 +131,7 @@ public class ProveedorServiceImpl implements ProveedorService {
     public ProveedorResponseDTO disableProveedor(int id) {
 
         Proveedor p = proveedorRepository.findById(id)
-        .orElseThrow(() -> new IllegalArgumentException("Proveedor con id: [" + id + "] no encontrado."));
+                .orElseThrow(() -> new IllegalArgumentException("Proveedor con id: [" + id + "] no encontrado."));
 
         p.setActivo(false);
 

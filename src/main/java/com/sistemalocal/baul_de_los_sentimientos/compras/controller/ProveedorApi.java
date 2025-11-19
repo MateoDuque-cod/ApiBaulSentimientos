@@ -18,6 +18,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import jakarta.validation.Valid;
 
 public interface ProveedorApi {
 
@@ -46,7 +47,7 @@ public interface ProveedorApi {
     }
     
 )   @PostMapping("/registrar-proveedor")
-    ResponseEntity<ProveedorResponseDTO> createProveedor(@RequestBody ProveedorRequestDTO requestDTO);
+    ResponseEntity<ProveedorResponseDTO> createProveedor(@RequestBody @Valid ProveedorRequestDTO requestDTO);
 
     // LISTAR PROVEEDORES
     // -----------------

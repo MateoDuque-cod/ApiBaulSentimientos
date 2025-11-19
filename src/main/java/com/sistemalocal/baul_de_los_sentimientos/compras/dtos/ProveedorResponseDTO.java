@@ -1,6 +1,7 @@
 package com.sistemalocal.baul_de_los_sentimientos.compras.dtos;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import com.sistemalocal.baul_de_los_sentimientos.compras.entities.Proveedor;
 
@@ -20,6 +21,7 @@ public class ProveedorResponseDTO {
     private String direccion;
     private Boolean activo;
     private String email;
+    private List<String> telefonos;
     private LocalDateTime fechaCreacion;
 
     public static ProveedorResponseDTO fromEntity(Proveedor p) {
@@ -30,6 +32,7 @@ public class ProveedorResponseDTO {
                 .direccion(p.getDireccion())
                 .activo(p.getActivo())
                 .email(p.getEmail())
+                .telefonos(p.getTelsFromString())
                 .fechaCreacion(p.getFechaCreacion())
                 .build();
     }

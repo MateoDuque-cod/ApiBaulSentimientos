@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,7 +25,7 @@ public class ProveedorController implements ProveedorApi {
     }
 
     @Override
-    public ResponseEntity<ProveedorResponseDTO> createProveedor(ProveedorRequestDTO requestDTO) {
+    public ResponseEntity<ProveedorResponseDTO> createProveedor(@RequestBody ProveedorRequestDTO requestDTO) {
 
         ProveedorResponseDTO save = proveedorService.createProveedor(requestDTO);
         return ResponseEntity.status(201).body(save);
@@ -38,7 +40,7 @@ public class ProveedorController implements ProveedorApi {
     }
 
     @Override
-    public ResponseEntity<ProveedorResponseDTO> getProveedorById(int id) {
+    public ResponseEntity<ProveedorResponseDTO> getProveedorById(@PathVariable("id") int id) {
 
         return proveedorService.getProveedorById(id)
                 .map(ResponseEntity::ok)
@@ -46,7 +48,7 @@ public class ProveedorController implements ProveedorApi {
     }
 
     @Override
-    public ResponseEntity<ProveedorResponseDTO> updateProveedor(int id, ProveedorRequestDTO requestDTO) {
+    public ResponseEntity<ProveedorResponseDTO> updateProveedor(@PathVariable("id") int id, @RequestBody ProveedorRequestDTO requestDTO) {
 
         ProveedorResponseDTO updated = proveedorService.updateProveedor(id, requestDTO);
 
@@ -54,7 +56,7 @@ public class ProveedorController implements ProveedorApi {
     }
 
     @Override
-    public ResponseEntity<ProveedorResponseDTO> deleteProveedor(int id) {
+    public ResponseEntity<ProveedorResponseDTO> deleteProveedor(@PathVariable("id") int id) {
 
         ProveedorResponseDTO deleted = proveedorService.deleteProveedor(id);
 
@@ -63,7 +65,7 @@ public class ProveedorController implements ProveedorApi {
     }
 
     @Override
-    public ResponseEntity<ProveedorResponseDTO> disableProveedor(int id) {
+    public ResponseEntity<ProveedorResponseDTO> disableProveedor(@PathVariable("id") int id) {
     
         ProveedorResponseDTO disabled = proveedorService.disableProveedor(id);
 

@@ -92,7 +92,7 @@ public interface ProveedorApi {
         }
     )
     @GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    ResponseEntity<ProveedorResponseDTO> getProveedorById(@PathVariable int id);
+    ResponseEntity<ProveedorResponseDTO> getProveedorById(@PathVariable("id") int id);
 
     // ACTUALIZAR PROVEEDOR
     // -----------------
@@ -118,7 +118,7 @@ public interface ProveedorApi {
     )
     @PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<ProveedorResponseDTO> updateProveedor(
-            @PathVariable int id,
+            @PathVariable("id")int id,
             @RequestBody ProveedorRequestDTO requestDTO);
 
     // ELIMINAR PROVEEDOR
@@ -145,7 +145,7 @@ public interface ProveedorApi {
         }
     )
     @DeleteMapping("/{id}")
-    ResponseEntity<ProveedorResponseDTO> deleteProveedor(@PathVariable int id);
+    ResponseEntity<ProveedorResponseDTO> deleteProveedor(@PathVariable("id") int id);
 
     // DESACTIVAR PROVEEDOR
     // -----------------
@@ -166,7 +166,7 @@ public interface ProveedorApi {
         }
     )
     @PutMapping("/{id}/desactivar")
-    ResponseEntity<ProveedorResponseDTO> disableProveedor(@PathVariable int id);
+    ResponseEntity<ProveedorResponseDTO> disableProveedor(@PathVariable("id") int id);
 
 }
 

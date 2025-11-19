@@ -44,6 +44,7 @@ public class SecurityConfig {
                                         "/webjars/**").permitAll()
                                         .requestMatchers("/auth/**").permitAll()
                         .requestMatchers("/usuarios/**").hasRole("ADMIN")
+                        .requestMatchers("/proveedores/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
             )
             .addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class)

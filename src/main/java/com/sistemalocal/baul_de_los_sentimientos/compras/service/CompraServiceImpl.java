@@ -40,7 +40,7 @@ public class CompraServiceImpl implements CompraService {
 
     @Override
     @Transactional
-    public CompraResponseDto registrarCompra(CompraRequestDto requestDto) {
+    public CompraResponseDto createCompra(CompraRequestDto requestDto) {
 
         
         // valido y llamo al proveedor

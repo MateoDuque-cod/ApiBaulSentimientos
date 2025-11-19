@@ -1,0 +1,37 @@
+package com.sistemalocal.baul_de_los_sentimientos.compras.dtos;
+
+import java.time.LocalDateTime;
+
+import com.sistemalocal.baul_de_los_sentimientos.compras.entities.Proveedor;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class ProveedorResponseDTO {
+
+    private Integer id;
+    private String nombre;
+    private String direccion;
+    private Boolean activo;
+    private String email;
+    private LocalDateTime fechaCreacion;
+
+    public static ProveedorResponseDTO fromEntity(Proveedor p) {
+
+        return ProveedorResponseDTO.builder()
+                .id(p.getId())
+                .nombre(p.getNombre())
+                .direccion(p.getDireccion())
+                .activo(p.getActivo())
+                .email(p.getEmail())
+                .fechaCreacion(p.getFechaCreacion())
+                .build();
+    }
+
+}

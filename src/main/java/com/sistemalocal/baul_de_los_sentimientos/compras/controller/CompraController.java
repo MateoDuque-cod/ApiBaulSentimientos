@@ -24,7 +24,7 @@ public class CompraController implements CompraApi{
     @Override
     public ResponseEntity<CompraResponseDto> registrarCompra(CompraRequestDto compraRequest) {
 
-    CompraResponseDto response = compraService.registrarCompra(compraRequest);
+    CompraResponseDto response = compraService.createCompra(compraRequest);
 
         return ResponseEntity.ok(response);
     }

@@ -5,6 +5,8 @@ import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.CompraResponseDto;
 
 public interface CompraService {
 
-    CompraResponseDto registrarCompra(CompraRequestDto requestDto);
+    CompraResponseDto createCompra(CompraRequestDto requestDto);
+
+    
 
 }

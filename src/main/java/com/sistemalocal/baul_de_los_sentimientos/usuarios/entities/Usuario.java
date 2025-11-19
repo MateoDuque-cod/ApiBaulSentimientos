@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -37,6 +38,7 @@ public class Usuario {
     private String contrasena;
 
     @Column(name = "fecha_creacion")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime fechaCreacion;
 
     @Column(name = "activo")

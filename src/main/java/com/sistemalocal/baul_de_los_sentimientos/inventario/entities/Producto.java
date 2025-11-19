@@ -36,7 +36,7 @@ public class Producto {
     private BigDecimal costoPromedio = BigDecimal.ZERO;
 
     @Column(name = "disponible")
-    private boolean disponible;
+    private Boolean disponible;
 
     @Column(name = "stock_minimo", nullable = false)
     private int stockMinimo = 0;

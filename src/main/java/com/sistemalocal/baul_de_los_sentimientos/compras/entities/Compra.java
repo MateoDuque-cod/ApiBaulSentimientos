@@ -61,5 +61,9 @@ public class Compra {
         detalleC.setCompra(this);
     }
 
+    @PrePersist
+    protected void generarFecha() {
+        this.fechaCreacion = LocalDateTime.now();
+    }
 
 }

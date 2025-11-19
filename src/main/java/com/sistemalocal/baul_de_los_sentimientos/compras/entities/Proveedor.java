@@ -9,6 +9,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -36,13 +37,17 @@ public class Proveedor {
     @Column(name = "activo")
     private boolean activo;
 
+    @Column(name = "email", length = 100)
+    private String email;
+
     @Column(name = "fecha_creacion")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime fechaCreacion;
 
-    @Column(name = "email", length = 100)
-    private String email;
-
+    @PrePersist
+    protected void generarFecha() {
+        this.fechaCreacion = LocalDateTime.now();
+    }
 
 
 }

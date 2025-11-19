@@ -5,7 +5,7 @@ import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.CompraResponseDto;
 import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.DetalleCompraRequestDto;
 import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.DetalleCompraResponseDto;
 import com.sistemalocal.baul_de_los_sentimientos.compras.entities.Compra;
-import com.sistemalocal.baul_de_los_sentimientos.compras.entities.CompraDetalle;
+import com.sistemalocal.baul_de_los_sentimientos.compras.entities.DetalleCompra;
 import com.sistemalocal.baul_de_los_sentimientos.compras.entities.Proveedor;
 import com.sistemalocal.baul_de_los_sentimientos.compras.repository.CompraRepository;
 import com.sistemalocal.baul_de_los_sentimientos.compras.repository.ProveedorRepository;
@@ -63,7 +63,7 @@ public class CompraServiceImpl implements CompraService {
                             + detalleDto.getProductoId() + "no encontrado."));
 
             // creacion del detalle de la compra
-            CompraDetalle detalle = new CompraDetalle();
+            DetalleCompra detalle = new DetalleCompra();
             detalle.setProducto(producto);
             detalle.setCantidad(detalleDto.getCantidad());
             detalle.setPrecioUnitario(detalleDto.getPrecioUnitario());

@@ -9,6 +9,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 //import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -41,22 +42,25 @@ public class Compra {
     @JsonFormat(pattern ="yyyy-MM-dd HH:mm")
     private LocalDateTime fechaCreacion;
 
+    @Column(name = "fecha_modificacion")
+    @JsonFormat(pattern ="yyyy-MM-dd HH:mm")
+    private LocalDateTime fechaModificacion;
+
 
     @OneToMany(mappedBy = "compra", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JsonIgnoreProperties("compra")
-    private List<CompraDetalle> detalles = new ArrayList<>();
+    private List<DetalleCompra> detalles = new ArrayList<>();
 
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "proveedor_id", nullable = false)
     private Proveedor proveedor;
 
-    /*@ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "usuario_id")
-    private Usuario usuario;*/
-
+    private Usuario usuario;
         
-    public void agregarDetalle(CompraDetalle detalleC) {
+    public void agregarDetalle(DetalleCompra detalleC) {
         this.detalles.add(detalleC);
         detalleC.setCompra(this);
     }

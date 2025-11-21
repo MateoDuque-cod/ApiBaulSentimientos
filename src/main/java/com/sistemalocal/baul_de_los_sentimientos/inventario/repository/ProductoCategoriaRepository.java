@@ -11,8 +11,8 @@ import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.idscompuest
 @Repository
 public interface ProductoCategoriaRepository extends JpaRepository<ProductoCategoria, ProductoCategoriaId> {
 
-    List<ProductoCategoria> findByProductoProductoId(Integer productoId);
+    List<ProductoCategoria> findByProductoId(Integer productoId);
 
-    List<ProductoCategoria> findByCategoriaCategoriaId(Integer categoriaId);
+    List<ProductoCategoria> findByCategoriaId(Integer categoriaId);
 
 }

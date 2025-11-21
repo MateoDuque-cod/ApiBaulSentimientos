@@ -5,12 +5,13 @@ import lombok.Data;
 @Data
 public class EntradaInventarioRequestDTO {
 
- 
     
-    private String producto;
+    private Integer productoId;
 
     private Integer cantidad;
 
     private String motivo;
+
+    private Integer detalleCompraId;
 
 }

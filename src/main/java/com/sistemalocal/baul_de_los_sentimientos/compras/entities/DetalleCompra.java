@@ -1,8 +1,6 @@
 package com.sistemalocal.baul_de_los_sentimientos.compras.entities;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
 
 import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.EntradaInventario;
 import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.Producto;

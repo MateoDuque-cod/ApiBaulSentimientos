@@ -22,7 +22,7 @@ public class AuthService {
     private final UsuarioRepository usuarioRepository;
 
     public AuthService(JwtUtilService jwtUtilService,
-            UserDetailsService userDetailService, 
+            UserDetailsService userDetailService,
             AuthenticationManager authenticationManager, UsuarioRepository usuarioRepository) {
 
         this.jwtUtilService = jwtUtilService;
@@ -35,26 +35,26 @@ public class AuthService {
     public AuthResponseDto iniciarSesion(LoginRequestDto loginRequestDto) {
 
         // aqui autentico al usuario con el authenticationManager
-        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken
-                            (loginRequestDto.getNombreUsuario(),loginRequestDto.getContrasena()));
+        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequestDto.getNombreUsuario(),
+                loginRequestDto.getContrasena()));
 
-        //cargo los detaller de usuario
+        // cargo los detaller de usuario
         UserDetails userDetails = userDetailService.loadUserByUsername(loginRequestDto.getNombreUsuario());
 
-        //  genero el token
+        // genero el token
         String token = jwtUtilService.generarToken(userDetails);
 
         // trae informacion adicional del usuario
         Usuario usuario = usuarioRepository.findByNombreUsuarioWithRoles(
-            loginRequestDto.getNombreUsuario())
-            
-            .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
+                loginRequestDto.getNombreUsuario())
+
+                .orElseThrow(() -> new IllegalArgumentException("Usuario no encontrado"));
 
         // obtengo el primer rol del usuario (asumiendo que tiene al menos uno)
         TipoRol rol = usuario.getUsuarioRoles().stream()
                 .findFirst()
                 .map(usuarioRol -> usuarioRol.getRol().getTipoRol())
-                .orElseThrow(() -> new IllegalArgumentException("El usuario no tiene roles asignados"));  
+                .orElseThrow(() -> new IllegalArgumentException("El usuario no tiene roles asignados"));
 
         return AuthResponseDto.builder()
                 .token(token)
@@ -63,6 +63,4 @@ public class AuthService {
                 .rol(rol)
                 .build();
     }
-
-
 }

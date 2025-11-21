@@ -10,9 +10,8 @@ import java.util.List;
 
 @Repository
 public interface ProductoComponeRepository extends JpaRepository<ProductoCompone, ProductoComponeId> {
-    
-    List<ProductoCompone> findByIdProdComboId(Integer prodComboId);
-    
 
-    List<ProductoCompone> findByIdProductoId(Integer productoId);
+    List<ProductoCompone> findByComboId(Integer comboId);
+
+    List<ProductoCompone> findByProductoId(Integer productoId);
 }

@@ -19,10 +19,10 @@ public class EntradaInventario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "entrada_id")
-    private Long entradaId;
+    private Integer entradaId;
 
     @Column(name = "detalle_compra_id")
-    private Long detalleCompraId;
+    private Integer detalleCompraId;
 
     @ManyToOne
     @JoinColumn(name = "usuario_id", nullable = false)

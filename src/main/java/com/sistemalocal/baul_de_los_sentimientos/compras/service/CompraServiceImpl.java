@@ -1,7 +1,7 @@
 package com.sistemalocal.baul_de_los_sentimientos.compras.service;
 
 import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.CompraRequestDto;
-import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.CompraResponseDto;
+import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.CompraResponseDTO;
 import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.DetalleCompraRequestDto;
 import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.DetalleCompraResponseDto;
 import com.sistemalocal.baul_de_los_sentimientos.compras.entities.Compra;
@@ -20,7 +20,9 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;
+import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 
 
 @Service
@@ -40,7 +42,7 @@ public class CompraServiceImpl implements CompraService {
 
     @Override
     @Transactional
-    public CompraResponseDto createCompra(CompraRequestDto requestDto) {
+    public CompraResponseDTO createCompra(CompraRequestDto requestDto) {
 
         
         // valido y llamo al proveedor
@@ -87,7 +89,7 @@ public class CompraServiceImpl implements CompraService {
         compra.setTotalCompra(totalCompra);
         Compra compraGuardada = compraRepository.save(compra);
 
-        return convertirAResponseDto(compraGuardada);
+        return null;
     }
 
     private void actualizarCostoPromedio(Producto producto, int cantidad, BigDecimal precioUnitario) {
@@ -113,28 +115,23 @@ public class CompraServiceImpl implements CompraService {
 
     }
 
-    private CompraResponseDto convertirAResponseDto(Compra compra) {
-        CompraResponseDto response = new CompraResponseDto();
-        response.setCompraId(compra.getId());
-        response.setProveedorNombre(compra.getProveedor().getNombre());
-        response.setTotalCompra(compra.getTotalCompra());
-        response.setMetodoPago(compra.getMetodoPago());
 
-        response.setDetalles(compra.getDetalles().stream().map(detalle -> {
-            DetalleCompraResponseDto detalleDto = 
-            new DetalleCompraResponseDto();
+    @Override
+    public List<CompraResponseDTO> getAll() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getAll'");
+    }
 
-            detalleDto.setProductoNombre(detalle.getProducto().getNombre());
-            detalleDto.setCantidad(detalle.getCantidad());
-            detalleDto.setPrecioUnitario(detalle.getPrecioUnitario());
-            detalleDto.setSubtotal(detalle.getSubtotal());
+    @Override
+    public Optional<CompraResponseDTO> getCompraById(int id) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getCompraById'");
+    }
 
-            return detalleDto;
-
-        }).collect(Collectors.toList()));
-
-        return response;
-
+    @Override
+    public CompraResponseDTO updateCompra(int id, CompraRequestDto requestDTO) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'updateCompra'");
     }
 
 }

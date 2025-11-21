@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.persistence.*;
@@ -28,6 +29,9 @@ public class Producto {
 
     @Column(name = "descripcion", length = 255)
     private String descripcion;
+
+    @Column (name = "margen", nullable = false)
+    private BigDecimal margen = BigDecimal.ZERO;
 
     @Column(name = "precio_venta", nullable = false, precision = 10, scale = 2)
     private BigDecimal precioVenta = BigDecimal.ZERO;
@@ -56,8 +60,16 @@ public class Producto {
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime fechaModificacion;
 
-    /*@ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "usuario_id")
-    private Usuario usuario;*/
+    @PrePersist
+    protected void asignarFechaCreacion() {
+        this.fechaCreacion = LocalDateTime.now();
+    }
+
+    @PrePersist
+    protected void asignarFechaModificacion(){
+        this.fechaModificacion = LocalDateTime.now();
+    }
+
+
 
 }

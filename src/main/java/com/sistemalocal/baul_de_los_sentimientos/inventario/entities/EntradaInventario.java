@@ -1,0 +1,49 @@
+package com.sistemalocal.baul_de_los_sentimientos.inventario.entities;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity
+@Table(name = "entrada_inventario")
+public class EntradaInventario {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "entrada_id")
+    private Long entradaId;
+
+    @Column(name = "detalle_compra_id")
+    private Long detalleCompraId;
+
+    @ManyToOne
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
+
+    @ManyToOne
+    @JoinColumn(name = "producto_id", nullable = false)
+    private Producto producto;
+
+    @Column(name = "cantidad", nullable = false)
+    private Integer cantidad = 0;
+
+    @Column(name = "fecha_ingreso", nullable = false)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
+    private LocalDateTime fechaIngreso;
+
+    @Column(name = "motivo", length = 50, nullable = false)
+    private String motivo;
+
+    @PrePersist
+    protected void asignarFechaIngreso(){
+        this.fechaIngreso = LocalDateTime.now();
+    }
+}

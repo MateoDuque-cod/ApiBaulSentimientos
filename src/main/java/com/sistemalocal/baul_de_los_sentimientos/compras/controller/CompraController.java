@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.CompraRequestDto;
-import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.CompraResponseDto;
+import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.CompraResponseDTO;
 import com.sistemalocal.baul_de_los_sentimientos.compras.service.CompraService;
 
 
@@ -22,9 +22,9 @@ public class CompraController implements CompraApi{
     }
 
     @Override
-    public ResponseEntity<CompraResponseDto> registrarCompra(CompraRequestDto compraRequest) {
+    public ResponseEntity<CompraResponseDTO> registrarCompra(CompraRequestDto compraRequest) {
 
-    CompraResponseDto response = compraService.createCompra(compraRequest);
+    CompraResponseDTO response = compraService.createCompra(compraRequest);
 
         return ResponseEntity.ok(response);
     }

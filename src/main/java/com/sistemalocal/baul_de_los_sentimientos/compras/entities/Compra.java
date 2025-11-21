@@ -38,6 +38,9 @@ public class Compra {
     @Column (name = "metodo_pago")
     private String metodoPago;
 
+    @Column(name = "estado")
+    private String estado;
+
     @Column(name = "fecha_creacion")
     @JsonFormat(pattern ="yyyy-MM-dd HH:mm")
     private LocalDateTime fechaCreacion;
@@ -45,7 +48,6 @@ public class Compra {
     @Column(name = "fecha_modificacion")
     @JsonFormat(pattern ="yyyy-MM-dd HH:mm")
     private LocalDateTime fechaModificacion;
-
 
     @OneToMany(mappedBy = "compra", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @JsonIgnoreProperties("compra")
@@ -57,7 +59,7 @@ public class Compra {
     private Proveedor proveedor;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "usuario_id")
+    @JoinColumn(name = "usuario_id",nullable = false)
     private Usuario usuario;
         
     public void agregarDetalle(DetalleCompra detalleC) {

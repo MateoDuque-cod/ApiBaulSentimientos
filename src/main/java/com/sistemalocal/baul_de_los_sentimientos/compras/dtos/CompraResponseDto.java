@@ -1,27 +1,64 @@
 package com.sistemalocal.baul_de_los_sentimientos.compras.dtos;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.sistemalocal.baul_de_los_sentimientos.compras.entities.Compra;
 
 @Data
-public class CompraResponseDto {
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class CompraResponseDTO {
 
-    @JsonProperty("compra_id")
-    private Integer compraId;
+    private Integer id;
 
-    @JsonProperty("proveedor_nombre")
-    private String proveedorNombre;
+    private Integer usuarioId;
+    private String nombreU;
 
+    private Integer proveedorId;
+    private String proveedorN;
 
-    @JsonProperty("total_compra")
-    private BigDecimal totalCompra = BigDecimal.ZERO;
+    @JsonFormat(pattern = "yyyy-MM-dd")
+    private LocalDate fechaCompra;
 
-    @JsonProperty("metodo_pago")
+    private BigDecimal totalCompra;
+
     private String metodoPago;
 
+    private String estado;
+
+    private LocalDateTime fechaCreacion;
+
+    private LocalDateTime fechaModificacion;
+
     private List<DetalleCompraResponseDto> detalles;
+
+
+    public static CompraResponseDTO fromEntity(Compra c) {
+
+        return CompraResponseDTO.builder()
+                .id(c.getId())
+                .usuarioId(c.getUsuario().getId())
+                .nombreU(c.getUsuario().getNombre())
+                .proveedorId(c.getProveedor().getId())
+                .proveedorN(c.getProveedor().getNombre())
+                .fechaCompra(c.getFechaCompra())
+                .totalCompra(c.getTotalCompra())
+                .metodoPago(c.getMetodoPago())
+                .estado(c.getEstado())
+                .fechaCreacion(c.getFechaCreacion())
+                .fechaModificacion(c.getFechaModificacion())
+                .build();
+
+    }
 
 }

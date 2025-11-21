@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.CompraRequestDto;
-import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.CompraResponseDto;
+import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.CompraResponseDTO;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -23,7 +23,7 @@ public interface CompraApi {
         @ApiResponse(
             responseCode = "200", 
             description = "Compra registrada exitosamente",
-            content = @Content(schema = @Schema(implementation = CompraResponseDto.class))
+            content = @Content(schema = @Schema(implementation = CompraResponseDTO.class))
         ),
         @ApiResponse(
             responseCode = "400", 
@@ -40,6 +40,6 @@ public interface CompraApi {
     }
     
 )   @PostMapping("/registrar-compra")
-    ResponseEntity<CompraResponseDto> registrarCompra(@RequestBody CompraRequestDto compraRequest);
+    ResponseEntity<CompraResponseDTO> registrarCompra(@RequestBody CompraRequestDto compraRequest);
 
 }

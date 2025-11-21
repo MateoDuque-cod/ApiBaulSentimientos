@@ -8,7 +8,9 @@ import java.math.BigDecimal;
 public class DetalleCompraRequestDto {
 
         private Integer productoId;
-        private int cantidad = 0;
-        private BigDecimal precioUnitario = BigDecimal.ZERO;
+
+        private int cantidad;
+
+        private BigDecimal precioUnitario;
     
 }

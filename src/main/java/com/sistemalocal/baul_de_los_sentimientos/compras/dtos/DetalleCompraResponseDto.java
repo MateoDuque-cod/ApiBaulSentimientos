@@ -1,23 +1,42 @@
 package com.sistemalocal.baul_de_los_sentimientos.compras.dtos;
 
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.sistemalocal.baul_de_los_sentimientos.compras.entities.DetalleCompra;
 
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class DetalleCompraResponseDto {
 
-        @JsonProperty("producto_nombre")
+        private Integer id;
+
+        private Integer productoId;
+
         private String productoNombre;
 
-        @JsonProperty("cantidad")
-        private int cantidad = 0;
+        private int cantidad;
 
-        @JsonProperty("precio_unitario")
-        private BigDecimal precioUnitario = BigDecimal.ZERO;
+        private BigDecimal precioUnitario;
 
-        @JsonProperty("subtotal")
-        private BigDecimal subtotal = BigDecimal.ZERO;
-    
+        private BigDecimal subtotal;
+
+        public static DetalleCompraResponseDto fromEntity(DetalleCompra dc) {
+
+                return DetalleCompraResponseDto.builder()
+                                .id(dc.getId())
+                                .productoId(dc.getProducto().getId())
+                                .productoNombre(dc.getProducto().getNombre())
+                                .cantidad(dc.getCantidad())
+                                .precioUnitario(dc.getPrecioUnitario())
+                                .subtotal(dc.getSubtotal())
+                                .build();
+        }
+
 }

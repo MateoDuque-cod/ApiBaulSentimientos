@@ -8,7 +8,8 @@ import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.EntradaInve
 
 public interface EntradaInventarioRepository extends JpaRepository<EntradaInventario, Integer> {
 
-    List<EntradaInventario> findByProducto_ProductoId(Integer productoId);
+    List<EntradaInventario> findByProductoProductoId(Integer productoId);
 
-    List<EntradaInventario> findByUsuario_UsuarioId(Integer usuarioId);
+    List<EntradaInventario> findByUsuarioUsuarioId(Integer usuarioId);
+
 }

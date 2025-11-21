@@ -55,37 +55,4 @@ public class Proveedor {
         this.fechaCreacion = LocalDateTime.now();
     }
 
-    public void setTelFromString(List<String> tels) {
-        this.telefonos.clear();
-        if (tels == null || tels.isEmpty())
-            return;
-
-        Telefono tel = new Telefono();
-        if (tels.size() > 0)
-            tel.setNum1(tels.get(0));
-        if (tels.size() > 1)
-            tel.setNum2(tels.get(1));
-        if (tels.size() > 2)
-            tel.setNum3(tels.get(2));
-
-        tel.setProveedor(this);
-        this.telefonos.add(tel);
-    }
-
-    public List<String> getTelsFromString() {
-        List<String> nums = new ArrayList<>();
-        if (this.telefonos == null || this.telefonos.isEmpty())
-            return nums;
-
-        Telefono t = this.telefonos.get(0);
-        if (t.getNum1() != null && !t.getNum1().isBlank())
-            nums.add(t.getNum1());
-        if (t.getNum2() != null && !t.getNum2().isBlank())
-            nums.add(t.getNum2());
-        if (t.getNum3() != null && !t.getNum3().isBlank())
-            nums.add(t.getNum3());
-
-        return nums;
-    }
-
 }

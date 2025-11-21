@@ -1,7 +1,10 @@
 package com.sistemalocal.baul_de_los_sentimientos.compras.dtos;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 import com.sistemalocal.baul_de_los_sentimientos.compras.entities.Proveedor;
 
@@ -26,13 +29,21 @@ public class ProveedorResponseDTO {
 
     public static ProveedorResponseDTO fromEntity(Proveedor p) {
 
+        List<String> tels = Optional.ofNullable(p.getTelefonos())
+                .filter(list -> !list.isEmpty())
+                .map(list -> list.get(0))
+                .map(t -> List.of(t.getNum1(), t.getNum2(), t.getNum3()).stream()
+                        .filter(num -> num != null && !num.isBlank())
+                        .collect(Collectors.toList()))
+                .orElse(new ArrayList<>());
+
         return ProveedorResponseDTO.builder()
                 .id(p.getId())
                 .nombre(p.getNombre())
                 .direccion(p.getDireccion())
                 .activo(p.getActivo())
                 .email(p.getEmail())
-                .telefonos(p.getTelsFromString())
+                .telefonos(tels)
                 .fechaCreacion(p.getFechaCreacion())
                 .build();
     }

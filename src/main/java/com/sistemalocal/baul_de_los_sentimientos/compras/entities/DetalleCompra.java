@@ -1,7 +1,10 @@
 package com.sistemalocal.baul_de_los_sentimientos.compras.entities;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
+import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.EntradaInventario;
 import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.Producto;
 
 import jakarta.persistence.*;
@@ -38,13 +41,16 @@ public class DetalleCompra {
     @JoinColumn(name = "producto_id", nullable = false)
     private Producto producto;
 
+    @OneToOne(mappedBy = "detalleCompra")
+    private EntradaInventario entradaInventario;
+
     public void calcularSubtotal() {
 
-    if (precioUnitario != null && cantidad != 0) {
+        if (precioUnitario != null && cantidad != 0) {
 
-        this.subtotal = precioUnitario.multiply(new BigDecimal(cantidad));
-    } else {
-        this.subtotal = BigDecimal.ZERO;
+            this.subtotal = precioUnitario.multiply(new BigDecimal(cantidad));
+        } else {
+            this.subtotal = BigDecimal.ZERO;
+        }
     }
-   }
 }

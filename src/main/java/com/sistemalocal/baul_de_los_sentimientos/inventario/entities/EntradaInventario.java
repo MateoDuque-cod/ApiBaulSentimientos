@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.sistemalocal.baul_de_los_sentimientos.compras.entities.DetalleCompra;
 import com.sistemalocal.baul_de_los_sentimientos.usuarios.entities.Usuario;
 
 @Data
@@ -20,9 +21,6 @@ public class EntradaInventario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "entrada_id")
     private Integer entradaId;
-
-    @Column(name = "detalle_compra_id")
-    private Integer detalleCompraId;
 
     @ManyToOne
     @JoinColumn(name = "usuario_id", nullable = false)
@@ -42,8 +40,13 @@ public class EntradaInventario {
     @Column(name = "motivo", length = 50, nullable = false)
     private String motivo;
 
+    @OneToOne
+    @JoinColumn(name = "detalle_compra_id", unique = true)
+    private DetalleCompra detalleCompra;
+
     @PrePersist
-    protected void asignarFechaIngreso(){
+    protected void asignarFechaIngreso() {
         this.fechaIngreso = LocalDateTime.now();
     }
+
 }

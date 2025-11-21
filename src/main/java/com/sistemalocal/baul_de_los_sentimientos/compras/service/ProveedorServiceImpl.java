@@ -1,5 +1,6 @@
 package com.sistemalocal.baul_de_los_sentimientos.compras.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -10,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.ProveedorRequestDTO;
 import com.sistemalocal.baul_de_los_sentimientos.compras.dtos.ProveedorResponseDTO;
 import com.sistemalocal.baul_de_los_sentimientos.compras.entities.Proveedor;
+import com.sistemalocal.baul_de_los_sentimientos.compras.entities.Telefono;
 import com.sistemalocal.baul_de_los_sentimientos.compras.repository.CompraRepository;
 import com.sistemalocal.baul_de_los_sentimientos.compras.repository.ProveedorRepository;
 
@@ -46,7 +48,25 @@ public class ProveedorServiceImpl implements ProveedorService {
         p.setDireccion(requestDTO.getDireccion());
         p.setEmail(requestDTO.getEmail());
         p.setActivo(true);
-        p.setTelFromString(requestDTO.getTelefonos());
+
+        List<Telefono> lista = new ArrayList<>();
+        Telefono t = new Telefono();
+
+        List<String> tels = requestDTO.getTelefonos();
+
+        if (tels != null) {
+            if (tels.size() > 0)
+                t.setNum1(tels.get(0));
+            if (tels.size() > 1)
+                t.setNum2(tels.get(1));
+            if (tels.size() > 2)
+                t.setNum3(tels.get(2));
+        }
+        t.setProveedor(p);
+
+        lista.add(t);
+
+        p.setTelefonos(lista);
 
         Proveedor proveedorSave = proveedorRepository.save(p);
 
@@ -101,7 +121,24 @@ public class ProveedorServiceImpl implements ProveedorService {
         }
 
         if (requestDTO.getTelefonos() != null) {
-            p.setTelFromString(requestDTO.getTelefonos());
+
+            List<String> tels = requestDTO.getTelefonos();
+            Telefono t;
+            if (p.getTelefonos().isEmpty()) {
+                t = new Telefono();
+                p.getTelefonos().add(t);
+            } else {
+                t = p.getTelefonos().get(0);
+            }
+
+            if (tels.size() > 0)
+                t.setNum1(tels.get(0));
+            if (tels.size() > 1)
+                t.setNum2(tels.get(1));
+            if (tels.size() > 2)
+                t.setNum3(tels.get(2));
+
+            t.setProveedor(p);
         }
 
         Proveedor pUpdate = proveedorRepository.save(Objects.requireNonNull(p));

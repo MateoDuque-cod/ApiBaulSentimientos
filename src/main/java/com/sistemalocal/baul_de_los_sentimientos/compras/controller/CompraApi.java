@@ -21,7 +21,7 @@ public interface CompraApi {
     responses = {
     
         @ApiResponse(
-            responseCode = "200", 
+            responseCode = "201", 
             description = "Compra registrada exitosamente",
             content = @Content(schema = @Schema(implementation = CompraResponseDTO.class))
         ),

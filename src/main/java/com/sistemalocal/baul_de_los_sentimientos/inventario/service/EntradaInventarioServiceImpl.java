@@ -63,8 +63,7 @@ public class EntradaInventarioServiceImpl implements EntradaInventarioService {
             e.setDetalleCompra(detalle);
             e.setMotivo("COMPRA");
 
-        } 
-        else {
+        } else {
 
             if (requestDTO.getMotivo() == null || requestDTO.getMotivo().isBlank())
                 throw new IllegalArgumentException("Debe digitar el motivo del ingreso manual.");
@@ -82,14 +81,47 @@ public class EntradaInventarioServiceImpl implements EntradaInventarioService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<EntradaInventarioResponseDTO> getAll(){return null;}
+    public List<EntradaInventarioResponseDTO> getAll() {
+
+        return entradaRepo.findAll().stream()
+                .map(EntradaInventarioResponseDTO::fromEntity).toList();
+    }
 
     @Override
     @Transactional(readOnly = true)
-    public Optional<EntradaInventarioResponseDTO> getById(Integer id){return null;}
+    public Optional<EntradaInventarioResponseDTO> getById(Integer id) {
+
+        return entradaRepo.findById(id)
+                .map(EntradaInventarioResponseDTO::fromEntity);
+    }
 
     @Override
     @Transactional
-    public EntradaInventarioResponseDTO updateEntrada(Integer id, EntradaInventarioRequestDTO requestDTO){return null;}
+    public EntradaInventarioResponseDTO updateEntrada(Integer id, EntradaInventarioRequestDTO requestDTO) {
+
+        EntradaInventario entrada = entradaRepo.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Entrada de inventario con id [" + id + "] no encontrada."));
+
+        Producto producto = entrada.getProducto();
+
+        if (requestDTO.getCantidad() != null &&
+                requestDTO.getCantidad() > 0 &&
+                !requestDTO.getCantidad().equals(entrada.getCantidad())) {
+
+            int diferencia = requestDTO.getCantidad() - entrada.getCantidad();
+
+            producto.setStockDisponible(producto.getStockDisponible() + diferencia);
+            productoRepo.save(producto);
+
+            entrada.setCantidad(requestDTO.getCantidad());
+        }
+
+        if (requestDTO.getMotivo() != null) {
+            entrada.setMotivo(requestDTO.getMotivo());
+        }
+
+        return EntradaInventarioResponseDTO.fromEntity(entrada);
+    }
 
 }

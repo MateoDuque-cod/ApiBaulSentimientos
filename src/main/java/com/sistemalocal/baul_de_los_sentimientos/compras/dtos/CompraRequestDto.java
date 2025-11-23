@@ -7,7 +7,6 @@ import lombok.Data;
 import java.time.LocalDate;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 
 @Data
 public class CompraRequestDto {
@@ -18,7 +17,6 @@ public class CompraRequestDto {
 
     private String estado;
 
-    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaCompra;
 
     private List<DetalleCompraRequestDto> detalles;

@@ -46,7 +46,7 @@ public class Servicio {
         this.fechaCreacion = LocalDateTime.now();
     }
 
-    @PrePersist
+    @PreUpdate
     protected void asignarFechaModificacion(){
         this.fechaModificacion = LocalDateTime.now();
     }

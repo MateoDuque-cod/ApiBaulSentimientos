@@ -1,12 +1,10 @@
 package com.sistemalocal.baul_de_los_sentimientos.inventario.entities;
 
-import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.idscompuestas.ProductoCategoriaId;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;    
-
+import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor
@@ -15,16 +13,16 @@ import lombok.NoArgsConstructor;
 @Table(name = "producto_categoria")
 public class ProductoCategoria {
 
-    @EmbeddedId
-    private ProductoCategoriaId id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private Integer id;
 
-    @ManyToOne
-    @MapsId("productoId")
-    @JoinColumn(name = "producto_id")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "producto_id", nullable = false)
     private Producto producto;
 
-    @ManyToOne
-    @MapsId("categoriaId")
-    @JoinColumn(name = "categoria_id")
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "categoria_id", nullable = false)
     private Categoria categoria;
 }

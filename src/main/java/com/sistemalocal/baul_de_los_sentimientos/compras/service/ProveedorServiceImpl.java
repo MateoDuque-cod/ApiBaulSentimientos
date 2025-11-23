@@ -2,7 +2,6 @@ package com.sistemalocal.baul_de_los_sentimientos.compras.service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -19,12 +18,10 @@ import com.sistemalocal.baul_de_los_sentimientos.compras.repository.ProveedorRep
 public class ProveedorServiceImpl implements ProveedorService {
 
     private final ProveedorRepository proveedorRepository;
-
     private final CompraRepository compraRepository;
 
     public ProveedorServiceImpl(ProveedorRepository proveedorRepository,
             CompraRepository compraRepository) {
-
         this.proveedorRepository = proveedorRepository;
         this.compraRepository = compraRepository;
     }
@@ -32,51 +29,40 @@ public class ProveedorServiceImpl implements ProveedorService {
     @Override
     @Transactional
     public ProveedorResponseDTO createProveedor(ProveedorRequestDTO requestDTO) {
-
         if (requestDTO.getNombre() == null || requestDTO.getNombre().isBlank()) {
             throw new IllegalArgumentException("El nombre es obligatorio");
         }
 
-        if (proveedorRepository.existsByNombre(requestDTO.getNombre()) ||
-                proveedorRepository.existsByEmail(requestDTO.getEmail())) {
-
-            throw new IllegalArgumentException("Ya hay un proveedor con estos datos.");
+        if (proveedorRepository.existsByNombre(requestDTO.getNombre())) {
+            throw new IllegalArgumentException("Ya existe un proveedor con ese nombre");
         }
 
-        Proveedor p = new Proveedor();
-        p.setNombre(requestDTO.getNombre());
-        p.setDireccion(requestDTO.getDireccion());
-        p.setEmail(requestDTO.getEmail());
-        p.setActivo(true);
+        Proveedor proveedor = new Proveedor();
+        proveedor.setNombre(requestDTO.getNombre());
+        proveedor.setDireccion(requestDTO.getDireccion());
+        proveedor.setEmail(requestDTO.getEmail());
+        proveedor.setActivo(true);
 
-        List<Telefono> lista = new ArrayList<>();
-        Telefono t = new Telefono();
-
-        List<String> tels = requestDTO.getTelefonos();
-
-        if (tels != null) {
-            if (tels.size() > 0)
-                t.setNum1(tels.get(0));
-            if (tels.size() > 1)
-                t.setNum2(tels.get(1));
-            if (tels.size() > 2)
-                t.setNum3(tels.get(2));
+        if (requestDTO.getTelefonos() != null) {
+            List<Telefono> telefonos = new ArrayList<>();
+            for (String numero : requestDTO.getTelefonos()) {
+                if (numero != null && !numero.isBlank()) {
+                    Telefono telefono = new Telefono();
+                    telefono.setNumero(numero);
+                    telefono.setProveedor(proveedor);
+                    telefonos.add(telefono);
+                }
+            }
+            proveedor.setTelefonos(telefonos);
         }
-        t.setProveedor(p);
 
-        lista.add(t);
-
-        p.setTelefonos(lista);
-
-        Proveedor proveedorSave = proveedorRepository.save(p);
-
-        return ProveedorResponseDTO.fromEntity(proveedorSave);
+        Proveedor proveedorGuardado = proveedorRepository.save(proveedor);
+        return ProveedorResponseDTO.fromEntity(proveedorGuardado);
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<ProveedorResponseDTO> getAll() {
-
         return proveedorRepository.findAll().stream()
                 .map(ProveedorResponseDTO::fromEntity)
                 .toList();
@@ -85,7 +71,6 @@ public class ProveedorServiceImpl implements ProveedorService {
     @Override
     @Transactional(readOnly = true)
     public Optional<ProveedorResponseDTO> getProveedorById(int id) {
-
         return proveedorRepository.findById(id)
                 .map(ProveedorResponseDTO::fromEntity);
     }
@@ -93,88 +78,66 @@ public class ProveedorServiceImpl implements ProveedorService {
     @Override
     @Transactional
     public ProveedorResponseDTO updateProveedor(int id, ProveedorRequestDTO requestDTO) {
-
-        Proveedor p = proveedorRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Proveedor con id " + id + " no encontrado."));
+        Proveedor proveedor = proveedorRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Proveedor no encontrado"));
 
         if (requestDTO.getNombre() != null && !requestDTO.getNombre().isBlank()) {
-
-            if (!requestDTO.getNombre().equals(p.getNombre()) &&
+            if (!requestDTO.getNombre().equals(proveedor.getNombre()) &&
                     proveedorRepository.existsByNombre(requestDTO.getNombre())) {
-                throw new IllegalArgumentException("Ya hay un proveedor con este nombre.");
+                throw new IllegalArgumentException("Ya existe un proveedor con ese nombre");
             }
-            p.setNombre(requestDTO.getNombre());
+            proveedor.setNombre(requestDTO.getNombre());
         }
 
-        if (requestDTO.getEmail() != null && !requestDTO.getEmail().isBlank()) {
-
-            if (!requestDTO.getEmail().equals(p.getEmail()) &&
-                    proveedorRepository.existsByEmail(requestDTO.getEmail())) {
-                throw new IllegalArgumentException("El email ya se encuentra registrado.");
-            }
-            p.setEmail(requestDTO.getEmail());
+        if (requestDTO.getDireccion() != null) {
+            proveedor.setDireccion(requestDTO.getDireccion());
         }
 
-        if (requestDTO.getDireccion() != null && !requestDTO.getDireccion().isBlank()) {
-
-            p.setDireccion(requestDTO.getDireccion());
+        if (requestDTO.getEmail() != null) {
+            proveedor.setEmail(requestDTO.getEmail());
         }
 
         if (requestDTO.getTelefonos() != null) {
+            
+            proveedor.getTelefonos().clear();
 
-            List<String> tels = requestDTO.getTelefonos();
-            Telefono t;
-            if (p.getTelefonos().isEmpty()) {
-                t = new Telefono();
-                p.getTelefonos().add(t);
-            } else {
-                t = p.getTelefonos().get(0);
+            for (String numero : requestDTO.getTelefonos()) {
+                if (numero != null && !numero.isBlank()) {
+                    Telefono telefono = new Telefono();
+                    telefono.setNumero(numero);
+                    telefono.setProveedor(proveedor);
+                    proveedor.getTelefonos().add(telefono);
+                }
             }
-
-            if (tels.size() > 0)
-                t.setNum1(tels.get(0));
-            if (tels.size() > 1)
-                t.setNum2(tels.get(1));
-            if (tels.size() > 2)
-                t.setNum3(tels.get(2));
-
-            t.setProveedor(p);
         }
 
-        Proveedor pUpdate = proveedorRepository.save(Objects.requireNonNull(p));
-
-        return ProveedorResponseDTO.fromEntity(pUpdate);
+        Proveedor proveedorActualizado = proveedorRepository.save(proveedor);
+        return ProveedorResponseDTO.fromEntity(proveedorActualizado);
     }
 
     @Override
     @Transactional
     public ProveedorResponseDTO deleteProveedor(int id) {
-
-        Proveedor p = proveedorRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException(
-                        "Proveedor con id [" + id + "] no encontrado."));
+        Proveedor proveedor = proveedorRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Proveedor no encontrado"));
 
         if (compraRepository.existsByProveedorId(id)) {
             throw new IllegalArgumentException(
-                    "No puedes eliminar este proveedor, porque tiene compras asociadas.\nSolo puedes desactivarlo.");
+                    "No se puede eliminar el proveedor porque tiene compras asociadas");
         }
-        proveedorRepository.delete(Objects.requireNonNull(p));
 
-        return ProveedorResponseDTO.fromEntity(p);
+        proveedorRepository.delete(proveedor);
+        return ProveedorResponseDTO.fromEntity(proveedor);
     }
 
     @Override
     @Transactional
     public ProveedorResponseDTO disableProveedor(int id) {
+        Proveedor proveedor = proveedorRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Proveedor no encontrado"));
 
-        Proveedor p = proveedorRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Proveedor con id: [" + id + "] no encontrado."));
-
-        p.setActivo(false);
-
-        Proveedor pDisable = proveedorRepository.save(p);
-
-        return ProveedorResponseDTO.fromEntity(pDisable);
+        proveedor.setActivo(false);
+        Proveedor proveedorDesactivado = proveedorRepository.save(proveedor);
+        return ProveedorResponseDTO.fromEntity(proveedorDesactivado);
     }
-
 }

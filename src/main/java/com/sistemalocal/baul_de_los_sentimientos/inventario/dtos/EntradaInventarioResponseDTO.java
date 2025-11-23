@@ -1,5 +1,6 @@
 package com.sistemalocal.baul_de_los_sentimientos.inventario.dtos;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
@@ -20,6 +21,7 @@ public class EntradaInventarioResponseDTO {
     private String usuario;
     private Integer productoId;
     private String producto;
+    private BigDecimal costoUnitario;
     private Integer cantidad;
     private String motivo;
 
@@ -38,6 +40,7 @@ public class EntradaInventarioResponseDTO {
                 .usuario(e.getUsuario().getNombre())
                 .productoId(e.getProducto().getId())
                 .producto(e.getProducto().getNombre())
+                .costoUnitario(e.getCostoUnitario())
                 .cantidad(e.getCantidad())
                 .motivo(e.getMotivo())
                 .fechaIngreso(e.getFechaIngreso())

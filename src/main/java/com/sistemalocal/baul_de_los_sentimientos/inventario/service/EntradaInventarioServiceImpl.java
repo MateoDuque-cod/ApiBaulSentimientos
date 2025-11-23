@@ -1,5 +1,7 @@
 package com.sistemalocal.baul_de_los_sentimientos.inventario.service;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,6 +37,21 @@ public class EntradaInventarioServiceImpl implements EntradaInventarioService {
         this.detalleCompraRepo = detalleCompraRepo;
     }
 
+    private BigDecimal calcularCostoPromedio(Producto producto, int cantidadEntrada, BigDecimal costoUnitario) {
+
+        int stockAnterior = producto.getStockDisponible();
+        BigDecimal costoAnterior = producto.getCostoPromedio();
+        BigDecimal totalAnterior = costoAnterior.multiply(BigDecimal.valueOf(stockAnterior));
+        BigDecimal totalNuevo = costoUnitario.multiply(BigDecimal.valueOf(cantidadEntrada));
+
+        BigDecimal totalCombinado = totalAnterior.add(totalNuevo);
+        int stockTotal = stockAnterior + cantidadEntrada;
+
+        if (stockTotal == 0)
+            return BigDecimal.ZERO;
+        return totalCombinado.divide(BigDecimal.valueOf(stockTotal), 2, RoundingMode.HALF_UP);
+    }
+
     @Override
     @Transactional
     public EntradaInventarioResponseDTO createEntrada(EntradaInventarioRequestDTO requestDTO) {
@@ -55,24 +72,39 @@ public class EntradaInventarioServiceImpl implements EntradaInventarioService {
         e.setProducto(producto);
         e.setCantidad(requestDTO.getCantidad());
 
+        BigDecimal precioUnitario;
         if (requestDTO.getDetalleCompraId() != null) {
 
             DetalleCompra detalle = detalleCompraRepo.findById(requestDTO.getDetalleCompraId())
                     .orElseThrow(() -> new IllegalArgumentException("detalle de compra no encontrado."));
 
+            precioUnitario = detalle.getPrecioUnitario();
             e.setDetalleCompra(detalle);
+            e.setCostoUnitario(precioUnitario);
             e.setMotivo("COMPRA");
 
         } else {
 
             if (requestDTO.getMotivo() == null || requestDTO.getMotivo().isBlank())
                 throw new IllegalArgumentException("Debe digitar el motivo del ingreso manual.");
+
+            if(requestDTO.getCostoUnitario() == null)
+                throw new IllegalArgumentException("El costo unitario del producto es obligatorio.");
+
+            precioUnitario = requestDTO.getCostoUnitario();
             e.setMotivo(requestDTO.getMotivo());
+            e.setCostoUnitario(precioUnitario);
         }
 
         int nuevoStock = producto.getStockDisponible() + requestDTO.getCantidad();
 
         producto.setStockDisponible(nuevoStock);
+
+        BigDecimal nuevoCostoPromedio = calcularCostoPromedio(producto, requestDTO.getCantidad(),
+                precioUnitario);
+                
+        producto.setCostoPromedio(nuevoCostoPromedio);
+        producto.setPrecioVenta(nuevoCostoPromedio.multiply(producto.getMargen()));
 
         entradaRepo.save(e);
 
@@ -104,20 +136,38 @@ public class EntradaInventarioServiceImpl implements EntradaInventarioService {
                         "Entrada de inventario con id [" + id + "] no encontrada."));
 
         Producto producto = entrada.getProducto();
+        boolean cambioCosto = false;
 
-        if (requestDTO.getCantidad() != null &&
-                requestDTO.getCantidad() > 0 &&
-                !requestDTO.getCantidad().equals(entrada.getCantidad())) {
+        if (requestDTO.getCantidad() != null && requestDTO.getCantidad() > 0
+                && !requestDTO.getCantidad().equals(entrada.getCantidad())) {
 
             int diferencia = requestDTO.getCantidad() - entrada.getCantidad();
 
             producto.setStockDisponible(producto.getStockDisponible() + diferencia);
-            productoRepo.save(producto);
 
             entrada.setCantidad(requestDTO.getCantidad());
+
+            cambioCosto = true;
         }
 
-        if (requestDTO.getMotivo() != null) {
+        if (requestDTO.getCostoUnitario() != null && entrada.getDetalleCompra() == null
+                && !requestDTO.getCostoUnitario().equals(entrada.getCostoUnitario())) {
+
+            entrada.setCostoUnitario(requestDTO.getCostoUnitario());
+            cambioCosto = true;
+        }
+
+        if (cambioCosto) {
+            BigDecimal nuevoCosto = calcularCostoPromedio(producto,
+                    entrada.getCantidad(), entrada.getCostoUnitario());
+
+            producto.setCostoPromedio(nuevoCosto);
+
+            producto.setPrecioVenta(nuevoCosto.multiply(producto.getMargen()));
+        }
+
+        if (requestDTO.getMotivo() != null && entrada.getDetalleCompra() == null) {
+
             entrada.setMotivo(requestDTO.getMotivo());
         }
 

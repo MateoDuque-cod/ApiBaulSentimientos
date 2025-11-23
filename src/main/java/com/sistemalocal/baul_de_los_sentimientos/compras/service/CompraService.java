@@ -14,6 +14,7 @@ public interface CompraService {
 
     Optional<CompraResponseDTO> getCompraById(int id);
 
-    CompraResponseDTO updateCompra(int id, CompraRequestDto requestDTO);
+    CompraResponseDTO cancelarCompra(Integer id);
+
 
 }

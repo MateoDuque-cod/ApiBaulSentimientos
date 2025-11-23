@@ -17,14 +17,8 @@ public class Telefono {
     @Column(name = "telefono_id")
     private Integer id;
 
-    @Column(name = "numero1", length = 20)
-    private String num1;
-
-    @Column(name = "numero2", length = 20)
-    private String num2;
-
-    @Column(name = "numero3", length = 20)
-    private String num3;
+    @Column(name = "numero", length = 20)
+    private String numero;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "proveedor_id")

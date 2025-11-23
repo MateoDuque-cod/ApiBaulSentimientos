@@ -2,6 +2,7 @@ package com.sistemalocal.baul_de_los_sentimientos.inventario.dtos;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -20,8 +21,10 @@ public class ProductoRequestDTO {
     private BigDecimal margen;
 
     @Min(0)
-    private int stockMinimo;
+    private Integer stockMinimo;
 
     private LocalDate fechaVencimiento;
+
+    private List<Integer> categoriaIds;
 
 }

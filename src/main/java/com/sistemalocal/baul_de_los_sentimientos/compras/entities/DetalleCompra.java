@@ -2,6 +2,7 @@ package com.sistemalocal.baul_de_los_sentimientos.compras.entities;
 
 import java.math.BigDecimal;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.EntradaInventario;
 import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.Producto;
 
@@ -40,6 +41,7 @@ public class DetalleCompra {
     private Producto producto;
 
     @OneToOne(mappedBy = "detalleCompra")
+    @JsonBackReference
     private EntradaInventario entradaInventario;
 
     public void calcularSubtotal() {

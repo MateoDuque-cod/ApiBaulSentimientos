@@ -10,7 +10,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.sistemalocal.baul_de_los_sentimientos.compras.entities.Compra;
 
 @Data
@@ -27,7 +26,6 @@ public class CompraResponseDTO {
     private Integer proveedorId;
     private String proveedorN;
 
-    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate fechaCompra;
 
     private BigDecimal totalCompra;
@@ -42,8 +40,11 @@ public class CompraResponseDTO {
 
     private List<DetalleCompraResponseDto> detalles;
 
-
     public static CompraResponseDTO fromEntity(Compra c) {
+
+        List<DetalleCompraResponseDto> detalles = c.getDetalles().stream()
+                .map(DetalleCompraResponseDto::fromEntity)
+                .toList();
 
         return CompraResponseDTO.builder()
                 .id(c.getId())
@@ -55,6 +56,7 @@ public class CompraResponseDTO {
                 .totalCompra(c.getTotalCompra())
                 .metodoPago(c.getMetodoPago())
                 .estado(c.getEstado())
+                .detalles(detalles)
                 .fechaCreacion(c.getFechaCreacion())
                 .fechaModificacion(c.getFechaModificacion())
                 .build();

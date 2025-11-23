@@ -3,6 +3,8 @@ package com.sistemalocal.baul_de_los_sentimientos.inventario.dtos;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.Producto;
 
@@ -31,14 +33,18 @@ public class ProductoResponseDTO {
 
     private int stockDisponible;
 
+    private List<CategoriaResponseDTO> categorias;
+
     private LocalDate fechaVencimiento;
 
     private LocalDateTime fechaCreacion;
 
     private LocalDateTime fechaModificacion;
 
-
     public static ProductoResponseDTO fromEntity(Producto p) {
+        List<CategoriaResponseDTO> categorias = p.getProductoCategorias().stream()
+                .map(pc -> CategoriaResponseDTO.fromEntity(pc.getCategoria()))
+                .collect(Collectors.toList());
 
         return ProductoResponseDTO.builder()
                 .id(p.getId())
@@ -53,6 +59,7 @@ public class ProductoResponseDTO {
                 .fechaVencimiento(p.getFechaVencimiento())
                 .fechaCreacion(p.getFechaCreacion())
                 .fechaModificacion(p.getFechaModificacion())
+                .categorias(categorias)
                 .build();
     }
 }

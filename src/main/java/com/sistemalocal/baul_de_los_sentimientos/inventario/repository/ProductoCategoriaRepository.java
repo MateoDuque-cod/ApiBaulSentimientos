@@ -6,13 +6,13 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.ProductoCategoria;
-import com.sistemalocal.baul_de_los_sentimientos.inventario.entities.idscompuestas.ProductoCategoriaId;
 
 @Repository
-public interface ProductoCategoriaRepository extends JpaRepository<ProductoCategoria, ProductoCategoriaId> {
+public interface ProductoCategoriaRepository extends JpaRepository<ProductoCategoria, Integer> {
 
     List<ProductoCategoria> findByProductoId(Integer productoId);
 
     List<ProductoCategoria> findByCategoriaId(Integer categoriaId);
 
+    void deleteByProductoId(Integer productoId);
 }

@@ -13,8 +13,9 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class AuthResponseDto {
 
-    private String token;
-    private String tipoToken;
-      private String nombreUsuario;
-    private TipoRol rol;
+  private String token;
+  private String tipoToken;
+  private String nombreUsuario;
+  private String nombre;
+  private TipoRol rol;
 }

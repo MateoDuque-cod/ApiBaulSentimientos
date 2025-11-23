@@ -60,6 +60,7 @@ public class AuthService {
                 .token(token)
                 .tipoToken("Bearer")
                 .nombreUsuario(loginRequestDto.getNombreUsuario())
+                .nombre(usuario.getNombre())
                 .rol(rol)
                 .build();
     }

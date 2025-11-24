@@ -50,6 +50,7 @@ public class EntradaInventarioServiceImpl implements EntradaInventarioService {
         if (stockTotal == 0)
             return BigDecimal.ZERO;
         return totalCombinado.divide(BigDecimal.valueOf(stockTotal), 2, RoundingMode.HALF_UP);
+
     }
 
     @Override
@@ -88,26 +89,24 @@ public class EntradaInventarioServiceImpl implements EntradaInventarioService {
             if (requestDTO.getMotivo() == null || requestDTO.getMotivo().isBlank())
                 throw new IllegalArgumentException("Debe digitar el motivo del ingreso manual.");
 
-            if(requestDTO.getCostoUnitario() == null)
+            if (requestDTO.getCostoUnitario() == null)
                 throw new IllegalArgumentException("El costo unitario del producto es obligatorio.");
 
             precioUnitario = requestDTO.getCostoUnitario();
+
             e.setMotivo(requestDTO.getMotivo());
             e.setCostoUnitario(precioUnitario);
         }
 
+        BigDecimal nuevoCostoPromedio = calcularCostoPromedio(producto, requestDTO.getCantidad(), precioUnitario);
+
         int nuevoStock = producto.getStockDisponible() + requestDTO.getCantidad();
-
         producto.setStockDisponible(nuevoStock);
-
-        BigDecimal nuevoCostoPromedio = calcularCostoPromedio(producto, requestDTO.getCantidad(),
-                precioUnitario);
-                
         producto.setCostoPromedio(nuevoCostoPromedio);
         producto.setPrecioVenta(nuevoCostoPromedio.multiply(producto.getMargen()));
 
+        productoRepo.save(producto);
         entradaRepo.save(e);
-
         return EntradaInventarioResponseDTO.fromEntity(e);
     }
 

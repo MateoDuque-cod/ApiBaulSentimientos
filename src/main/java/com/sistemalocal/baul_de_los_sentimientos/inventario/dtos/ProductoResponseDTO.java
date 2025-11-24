@@ -52,7 +52,7 @@ public class ProductoResponseDTO {
                 .descripcion(p.getDescripcion())
                 .margen(p.getMargen())
                 .precioVenta(p.getPrecioVenta())
-                .costoPromedio(p.getCostoPromedio())
+                   .costoPromedio(p.getCostoPromedio())
                 .disponible(p.getDisponible())
                 .stockMinimo(p.getStockMinimo())
                 .stockDisponible(p.getStockDisponible())
